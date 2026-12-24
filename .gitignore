@@ -3,11 +3,20 @@
 *.cfg
 *.soc
 *.tmp
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
 
 # Compiled formats
 *.vmat_c
 *.vagrp_c
 *.vmesh_c
+*.vpcf_c
+*.vmdl_c
+*.vtex_c
+*.vjs_c
+*.vxml_c
+*.vcss_c
 
 # Map files
 
