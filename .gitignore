@@ -1,0 +1,18 @@
+# Cache crap that Valve autogenerates
+*.bin
+*.cfg
+*.soc
+*.tmp
+
+# Compiled formats
+*.vmat_c
+*.vagrp_c
+*.vmesh_c
+
+# Map files
+
+# Map overviews
+resource/overviews/*
+
+# People don't need to see my workspace
+*.code-workspace
