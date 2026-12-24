@@ -1,0 +1,28 @@
+"DOTAAbilities" {
+    // steps on the toes of crozier
+    "item_soul_siphon" "REMOVE"
+
+    // broken
+    "item_vis_gullion" "REMOVE"
+
+    // I don't like it
+    "item_coven_mordiggian" "REMOVE"
+
+    // wizard hat exists now
+    "item_mana_stone" "REMOVE"
+
+    // anti-thetical to my design philosophy
+    "item_chimera_pact" "REMOVE"
+
+    // need to figure out a rework (resistance to neutrals?)
+    "item_scavenger_jewel" "REMOVE"
+
+    // valve made revenants brooch a neutral
+    "item_ofrenda_c" "REMOVE"
+
+    // disperser exists
+    "item_knave_render" "REMOVE"
+
+    // red ledger is just this but better
+    "item_assassin_contract" "REMOVE"
+}

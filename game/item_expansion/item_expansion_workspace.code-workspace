@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "scripts"
+		},
+		{
+			"path": "resource"
+		},
+		{
+			"path": "../../../content/dota_addons/item_expansion/panorama"
+		}
+	],
+	"settings": {}
+}

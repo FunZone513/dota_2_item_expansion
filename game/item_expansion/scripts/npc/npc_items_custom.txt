@@ -1,0 +1,2399 @@
+"DOTAAbilities"
+{
+	"item_recipe_afterburner" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_afterburner"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"520" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_afterburner" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_orb_of_contagion;item_soul_booster"
+    	}
+	}
+
+	"item_afterburner"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_afterburner"
+		"AbilityTextureName"        "afterburner"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
+        "SpellImmunityType"         "SPELL_IMMUNITY_ENEMIES_NO"
+
+		"AbilityValues"
+		{
+			"int"					"10"
+			"health"             	"450"
+			"mana"       			"600"
+			"burn_damage"  {
+				"value"	"0"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"illusion_damage"		"250"
+			"burn_duration"    		"4"
+			"tick_rate"    			"0.5"
+			"bonus_burn"			"0.7"
+			"max_stacks"			"4"
+		}
+	}
+
+	"item_magem"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_magem"
+		"AbilityTextureName"        "magem"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "magem"
+
+		"ItemCost"            		"520"
+
+		"AbilityCooldown"			"10"
+
+		"AbilityValues"
+		{
+			"magem_damage"		"60"
+			"magem_duration"	"10"
+		}
+	}
+	
+	"item_recipe_recurve_bow" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_recurve_bow"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	//"ItemCost"            		"800" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_recurve_bow" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_deft_jade;item_dragon_lance;item_eagle"
+    	}
+	}
+
+	"item_recurve_bow"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_recurve_bow"
+		"AbilityTextureName"        "recurve_bow"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityCooldown"			"4"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityValues"
+		{
+			"agi"					"50"
+			"str"					"12"
+			"attack_range"			"150"
+			"attack_range_melee"	"50"
+			//"item_potency"			"500" // potency as a stat doesn't work yet
+			//"bonus_duration"		"3"
+			"magem_damage" {
+				"value"	"100"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"magem_bonus_damage" {
+				"value" "0.75"
+				"CalculateSpellDamageTooltip"	"0"
+			}
+			"knockback_chance" {
+				"value"	"25"
+				"apply_effectiveness" "1"
+			}
+			"knockback_distance"	"70"
+			"knockback_range"		"550"
+			"knockback_speed"		"450"
+		}
+	}
+	
+	"item_recipe_obsidian_pauldrons" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_obsidian_pauldrons"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"300" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_obsidian_pauldrons" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_belt_of_strength;item_splintmail;item_wind_lace"
+    	}
+	}
+
+	"item_obsidian_pauldrons"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_obsidian_pauldrons"
+		"AbilityTextureName"        "obsidian_pauldrons"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		"AbilityCooldown"			"24.0"
+		"AbilityManaCost"			"0"
+
+		"AbilityValues"
+		{
+			"str"				"6"
+			"armour"			"8"
+			"movespeed"			"25"
+			"initial_active_ms"	"5"
+			"max_active_ms"		"30"
+			"speed_duration"	"6"
+			"slow"				"35" // %
+			"base_damage" {
+				"value"		"100"
+				"CalculateSpellDamageTooltip" "1"
+			}
+			"damage_conversion" {
+				"value"	"40" // % ms
+				"CalculateSpellDamageTooltip" "0"
+			}
+			"slow_duration"		"2"
+			"tick_rate"			"0.1"
+			"time_till_max"		"50" // % of duration
+			//"turnrate"			"50" // -%
+			"collision_radius"	"140"
+			"damage_radius" {
+				"value"	"325"
+				"affected_by_aoe_increase"		"1"
+			}
+		}
+	}
+
+	"item_recipe_ruby"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_ruby"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_ruby" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_gauntlets;item_magem;item_gauntlets"
+    	}
+	}
+
+	"item_ruby"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_ruby"
+		"AbilityTextureName"        "ruby"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityCooldown"			"8"
+
+		"AbilityValues"
+		{
+			"str"					"7"
+			"magem_damage"			"60"
+		}
+	}
+
+	"item_recipe_corrupted_jewel" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_corrupted_jewel"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_corrupted_jewel" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_mantle;item_magem;item_mantle"
+    	}
+	}
+
+	"item_corrupted_jewel"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_corrupted_jewel"
+		"AbilityTextureName"        "corrupted_jewel"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityCooldown"			"8"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityValues"
+		{
+			"int"					"7"
+			"magem_damage"			"60"
+		}
+	}
+
+	"item_recipe_deft_jade" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_deft_jade"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	//"ItemCost"            		"1150" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_deft_jade" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_slippers;item_magem;item_slippers"
+    	}
+	}
+
+	"item_deft_jade"
+	{
+		
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_deft_jade"
+		"AbilityTextureName"        "deft_jade"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityCooldown"			"8.0"
+
+		"AbilityValues"
+		{
+			"agi"					"7"
+			"magem_damage"			"60"
+		}
+	}
+
+	"item_recipe_whittler" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_whittler"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"475" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_whittler" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_blight_stone;item_oblivion_staff;item_hyperstone"
+    	}
+	}
+
+	"item_whittler"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_whittler"
+		"AbilityTextureName"        "whittler"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"attack_speed"		"110"
+			"int"				"10"
+			"mana_regen"		"1.5"
+			"armour_reduction" {
+				"value" "4"
+				"apply_effectiveness" "1"
+			}
+			"duration"			"10"
+			"health_damage"	{
+				"value"	"4.5" // %
+				"apply_effectiveness" "1"
+				"CalculateSpellDamageTooltip" "0"
+			}
+		}
+	}
+	
+	"item_recipe_thaumic_hood" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_thaumic_hood"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"1500" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_thaumic_hood" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_cloak;item_point_booster"
+    	}
+	}
+
+	"item_thaumic_hood"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_thaumic_hood"
+		"AbilityTextureName"        "thaumic_hood"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCooldown"		"4.0"
+
+		"AbilityValues"
+		{
+			"health"			"200"
+			"mana"				"200"
+			"magic_res"			"20" //%
+			"bonus_duration"	"20" //%
+		}
+	}
+
+	"item_recipe_plight_bringer" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_plight_bringer"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"750" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_plight_bringer" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_corrupted_jewel;item_mystic_staff"
+    	}
+	}
+
+	"item_plight_bringer"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_plight_bringer"
+		"AbilityTextureName"        "plight_bringer"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityCooldown"		"5"
+
+		"AbilityValues" 
+		{
+			"int"					"40"
+			"magem_damage" {
+				"value"				"100"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"magem_bonus_damage"	{
+				"value" 			"2.0"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"debuff_duration" 		"4"
+			"manacost"				"40"
+		}
+	}
+
+	"item_recipe_warding_banner" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_warding_banner"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"425" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_warding_banner" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_ring_of_basilius;item_headdress;item_buckler"
+    	}
+	}
+
+	"item_warding_banner"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_warding_banner"
+		"AbilityTextureName"        "warding_banner"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+
+		"AbilityCooldown"			"40"
+		"AbilityCastRange"			"600"
+
+		"AbilityValues" 
+		{
+			"passive_health_regen"	"3"
+			"passive_mana_regen" "2"
+			"passive_armour"	"3"
+			"passive_aura_radius"	{
+				"value"	"1200"
+				"affected_by_aoe_increase"		"1"
+			}
+			"aura_health_regen"		"15"
+			"aura_mana_regen"	"5"
+			"aura_armour"		"5"
+			"aura_duration"		"10"
+			"aura_radius"	{
+				"value"	"550"
+				"affected_by_aoe_increase"		"1"
+			}
+		}
+	}
+
+	"item_recipe_knave_render" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_knave_render"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	//"ItemCost"            		"800" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_knave_render" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_blitz_knuckles;item_demon_edge;item_eagle"
+    	}
+	}
+
+	"item_knave_render"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_knave_render"
+		"AbilityTextureName"        "knave_render"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+        //"SpellImmunityType"         "SPELL_IMMUNITY_ENEMIES_NO"
+
+		"AbilityCooldown"			"30"
+		"AbilityCastRange"			"700"
+		"AbilityManaCost"			"120"
+
+		//"ItemInitialCharges"			"0"
+		//"ItemDisplayCharges"			"1"
+		//"ItemRequiresCharges"			"0"
+
+		"AbilityValues"
+		{
+			"agi"				"25"
+			"damage"			"40"
+			"attack_speed"		"40"
+			//"bonus_agi"			"2"
+			//"max_stacks"		"12"
+			"buff_duration"			"8"
+			"agi_stack"			"10"
+			"movespeed"			"20" // %
+		}
+	}
+
+	"item_recipe_unyielding_skull" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_unyielding_skull"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"950" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_unyielding_skull" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_sustain_ring;item_reaver"
+    	}
+	}
+
+	"item_unyielding_skull"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_unyielding_skull"
+		"AbilityTextureName"        "unyielding_skull"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCooldown"			"24"
+		"AbilityManaCost"			"50"
+
+		"AbilityValues"
+		{
+			"str"				"32"
+			"health_regen"		"5"
+			"mana_regen"		"1.5"
+			"tenacity"			"75"
+			"duration"			"3.0"
+			"bonus_duration"	"0.5"
+			"max_duration"		"10"
+			"hp_threshold"		"40"
+			"health_restoration"	"30"
+		}
+	}
+
+	"item_magic_banana"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_magic_banana"
+		"AbilityTextureName"        "magic_banana"
+		"Model"						"models/props_gameplay/banana_prop_closed.vmdl"
+		"ItemQuality"				"consumable"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"ShouldBeInitiallySuggested"	"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+
+		"ItemCost"					"240"
+		"ItemInitialCharges"		"2"
+		"ItemDisplayCharges"		"1"
+		"ItemRequiresCharges" 		"1"
+
+		"AbilityValues"
+		{
+			"mana_regen"		"8"
+			"health_regen"		"15"
+			"duration"			"8"
+		}
+	}
+
+	"item_recipe_fae_cage" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_fae_cage"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_fae_cage" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_branches;item_slippers;item_mantle;item_gauntlets"
+    	}
+	}
+
+	"item_fae_cage"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_fae_cage"
+		"AbilityTextureName"        "fae_cage"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		"AbilityCooldown"			"20"
+		"ShouldBeInitiallySuggested"	"1"
+
+		"AbilityValues"
+		{
+			"all_stats"			"4"
+			"duration"			"-1"
+			"pet_health_regen"	"2"
+			"pet_mana_regen"	"0.5"
+			//"pet_stats"			"2"
+			//"pet_movespeed"		"5"
+			"pet_damage"		"3"
+			"pet_armour"		"1.5"
+			//"pet_magic_res"		"6"
+			"aura_radius" {
+				"value"	"800"
+				"affected_by_aoe_increase"		"1"
+			}
+		}
+	}
+
+	"item_recipe_ruthless_dagger" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_ruthless_dagger"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	//"ItemCost"            		"450" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_ruthless_dagger" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_blades_of_attack;item_quarter_staff_c;item_blades_of_attack"
+    	}
+	}
+
+	"item_ruthless_dagger"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_ruthless_dagger"
+		"AbilityTextureName"        "ruthless_dagger"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		//"AbilityCooldown"			"1"
+
+		"AbilityValues"
+		{
+			"damage"			"25"
+			"chance" {
+				"value"	"40"
+				"apply_effectiveness"	"1"
+			}
+			"proc_damage" {
+				"value"	"100"
+				"apply_effectiveness"	"1"
+			}
+			"bleed" {
+				"value"	"15" // %
+				"apply_effectiveness"	"0"
+			}
+			"duration"			"2"
+			"tick_rate"			"0.5"
+		}
+	}
+
+	"item_mana_stone"
+	{
+		
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_mana_stone"
+		"AbilityTextureName"        "mana_stone"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"ItemCost"					"300"
+
+		"AbilityValues"
+		{
+			"mana"				"60"
+		}
+	}
+
+	"item_recipe_orb_of_contagion" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_orb_of_contagion"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_orb_of_contagion" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_orb_of_venom;item_wizard_hat;item_mantle;item_mantle"
+    	}
+	}
+
+	"item_orb_of_contagion"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_orb_of_contagion"
+		"AbilityTextureName"        "orb_of_contagion"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"int"				"7"
+			"mana"				"150"
+			"burn_damage" 		"30"
+			"burn_duration"		"3.0"
+			"tick_rate"			"0.5"
+		}
+	}
+
+	"item_recipe_trappers_gear" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_clumsy_net"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"300" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_trappers_gear" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_branches;item_branches;item_sustain_ring"
+    	}
+	}
+
+	"item_trappers_gear"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_trappers_gear"
+		"AbilityTextureName"        "clumsy_net"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitTargetType"     "DOTA_UNIT_TARGET_TREE"
+
+		"AbilityCooldown"		"20"
+		"AbilityCastRange"		"320"
+		"AbilityCastPoint"		"0.75"
+
+		"AbilityValues"
+		{
+			"all_stats"			"2"
+			"health_regen"		"3"
+			"mana_regen"		"0.75"
+			"duration"			"30"
+			"damage"			"150"
+			"root"				"0.8"
+			"reveal_duration"	"4"
+			"slow_perc"			"30"
+			"tick_rate"			"0.5"
+			"radius" {
+				"value"	"220"
+				"affected_by_aoe_increase" "1"
+			}
+			"reveal_radius" {
+				"value"	"380"
+				"affected_by_aoe_increase" "0"
+			}
+		}
+	}
+
+	"item_recipe_vicarious_soul" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_vicarious_soul"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"700" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_vicarious_soul" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_pavise;item_vitality_booster"
+    	}
+	}
+
+	"item_vicarious_soul"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_vicarious_soul"
+		"AbilityTextureName"        "vicarious_soul"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
+        "AbilitySharedCooldown"     "pavise"
+
+		"AbilityCooldown"		"16.0"
+		"AbilityManaCost"		"75"
+		"AbilityCastRange"		"1000"
+
+		"AbilityValues"
+		{
+			"armour"			"3"
+			"health"			"500"
+			"mana"				"200"
+			"shield_base"		"450"
+			"duration"			"7"
+			"conversion"		"50" // perc
+		}
+	}
+
+	"item_recipe_weakpointer" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_weakpointer"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"700" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_weakpointer" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_sustain_ring;item_aether_lens"
+    	}
+	}
+
+	"item_weakpointer"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_weakpointer"
+		"AbilityTextureName"        "weakpointer"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+
+		"AbilityCooldown"		"30"
+		"AbilityManaCost"		"100"
+		"AbilityCastRange"		"1000"
+
+		"AbilityValues"	
+		{
+			"health_regen"		"3"
+			"mana_regen"		"4"
+			"mana"				"300"
+			"cast_range"		"200"
+			"duration"			"5"
+			"proj_ms"			"1200"
+			"regen_mult"		"2"
+			"radius" {
+				"value"	"500"
+				"affected_by_aoe_increase"	"0"
+			}
+		}
+	}
+
+	"item_recipe_chimera_pact" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_chimera_pact"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"1350" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_chimera_pact" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_fae_cage;item_diadem;item_ultimate_orb"
+    	}
+	}
+
+	"item_chimera_pact"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_chimera_pact"
+		"AbilityTextureName"        "chimera_pact"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		"AbilityCooldown"			"20"
+
+		"AbilityValues"
+		{
+			"all_stats"			"30"
+			"pet_health_regen"	"20"
+			"pet_mana_regen"	"10"
+			//"pet_stats"			"15"
+			"pet_movespeed"		"25"
+			"pet_damage"		"60"
+			"pet_armour"		"12"
+			"pet_magic_res"		"10"
+			"aura_radius" {
+				"value"	"1200"
+				"affected_by_aoe_increase"		"1"
+			}
+			//"pet_reflect"		"15"
+			//"pet_lifesteal"		"30"
+			//"pet_spellamp"		"10"
+			//"pet_gold"			"12"
+		}
+	}
+
+	"item_recipe_divine_insignia" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_divine_insignia"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"599" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_divine_insignia" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_diadem;item_reaver;item_eagle;item_mystic_staff"
+    	}
+	}
+
+	"item_divine_insignia"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_divine_insignia"
+
+		"AbilityTextureName"        "divine_insignia"
+		"Model"						"models/creeps/roshan/aegis.vmdl"
+        "Effect"					"particles/generic_gameplay/dropped_item.vpcf"
+
+		"ItemQuality"				"artifact"
+		"ItemShareability" 			"ITEM_NOT_SHAREABLE"
+		"ItemSellable" 				"0"
+		"ItemKillable" 				"0"
+		"ItemContributesToNetWorthWhenDropped"	"0"
+		"AllowedInBackpack"				"0"
+		"IsTempestDoubleClonable"		"0"
+		"ItemDisassembleRule"				"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityCooldown"			"33"
+
+		"AbilityValues"
+		{
+			"all_stats"			"33"
+			"primary_bonus"		"33"
+			"universal_bonus"	"10"
+			"duration"			"6.6"
+			"increase"			"3.3"
+			"model_scale"		"33" // %
+		}
+	}
+
+	"item_recipe_vanity_trident" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_vanity_trident"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"650" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_vanity_trident" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_boots_of_elves;item_full_staff;item_mithril_hammer"
+    	}
+	}
+
+	"item_vanity_trident"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_vanity_trident"
+		"AbilityTextureName"        "vanity_trident"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"agi"					"10"
+			"damage"				"35"
+			"attack_speed"			"20"
+			"proc_chance" {
+				"value" "50"
+				"apply_effectiveness" "1"
+			}
+			"proc_damage"{
+				"value" "60"
+				"apply_effectiveness" "0"
+			}
+			"proc_damage_stacked"{
+				"value" "100"
+				"apply_effectiveness" "0"
+			}
+			"proc_count"			"4"
+			"proc_decay"			"2"
+			"proc_duration"			"5"
+			"bat"					"20"
+		}
+	}
+
+	"item_recipe_goliath_trinket" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_goliath_trinket"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"900" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_goliath_trinket" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_point_booster"
+    	}
+	}
+
+	"item_goliath_trinket"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_goliath_trinket"
+		"AbilityTextureName"        "goliath_trinket"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+
+		"AbilityCastRange"			"800"
+		"AbilityManaCost"			"50"
+		"AbilityCooldown"			"12"
+
+		"ItemInitialCharges"			"0"
+		"ItemDisplayCharges"			"1"
+
+		"AbilityValues"
+		{	
+			"health"			"200"
+			"health_stack"		"20"
+			"mana"				"200"
+			"mana_stack"		"10"
+			"size_stack"		"3"
+			"max_stacks"		"15"
+			"attack_potency"	"70"
+			"potency_stack"		"8"
+			"damage"			"200"
+			"proj_ms"			"850"
+			"range"	{
+				"value"	"1100"
+				"affected_by_aoe_increase"		"1"
+			}
+		}
+	}
+
+	"item_warrior_portent"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_base_portent"
+		"AbilityTextureName"        "warrior_portent"
+		"ItemQuality"				"consumable"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"ItemCost"					"1200"
+		"ItemInitialCharges"		"1"
+		"ItemDisplayCharges"		"1"
+		//"ItemCastOnPickup" 			"1"
+		
+        "ItemStockTime"                 "1"
+        "ItemStockInitial"              "0"
+        "ItemStockMax"                  "1"
+        "ItemInitialStockTime"          "690.0"
+
+		"AbilityValues"
+		{
+			"duration"			"5" // minutes
+			"str"				"15"
+			"damage"			"45"
+			"lifesteal"			"20"
+		}
+	}
+
+	"item_arcanist_portent"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_base_portent"
+		"AbilityTextureName"        "arcanist_portent"
+		"ItemQuality"				"consumable"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"ItemCost"					"1200"
+		"ItemInitialCharges"		"1"
+		"ItemDisplayCharges"		"1"
+		//"ItemCastOnPickup" 			"1"
+		
+        "ItemStockTime"                 "1"
+        "ItemStockInitial"              "0"
+        "ItemStockMax"                  "1"
+        "ItemInitialStockTime"          "690.0"
+
+		"AbilityValues"
+		{
+			"duration"			"5" // minutes
+			"int"				"15"
+			"mana_regen"		"16"
+			"spell_amp"			"12"
+		}
+	}
+
+	"item_rogue_portent"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_base_portent"
+		"AbilityTextureName"        "rogue_portent"
+		"ItemQuality"				"consumable"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"ItemCost"					"1200"
+		"ItemInitialCharges"		"1"
+		"ItemDisplayCharges"		"1"
+		//"ItemCastOnPickup" 			"1"
+		
+        "ItemStockTime"                 "1"
+        "ItemStockInitial"              "0"
+        "ItemStockMax"                  "1"
+        "ItemInitialStockTime"          "690.0"
+
+		"AbilityValues"
+		{
+			"duration"			"5" // minutes
+			"agi"				"15"
+			"health_regen"		"25"
+			"attack_speed"		"60"
+		}
+	}
+
+	"item_gale_portent"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_base_portent"
+		"AbilityTextureName"        "gale_portent"
+		"ItemQuality"				"consumable"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"ItemCost"					"1200"
+		"ItemInitialCharges"		"1"
+		"ItemDisplayCharges"		"1"
+		//"ItemCastOnPickup" 			"1"
+		
+        "ItemStockTime"                 "1"
+        "ItemStockInitial"              "0"
+        "ItemStockMax"                  "1"
+        "ItemInitialStockTime"          "690.0"
+
+		"AbilityValues"
+		{
+			"duration"				"5" // minutes
+			"movespeed"				"30"
+			"cdr"					"15"
+			"cast_point_reduction"	"25"
+		}
+	}
+
+	"item_recipe_vindictive_serape" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_vindictive_serape"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"650" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_vindictive_serape" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_crown;item_shawl;item_ring_of_tarrasque"
+    	}
+	}
+
+	"item_vindictive_serape"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_vindictive_serape"
+		"AbilityTextureName"        "vindicators_cloak"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_BOTH"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+		"AbilityDamageType"			"DAMAGE_TYPE_MAGICAL"
+        "SpellDispellableType"      "SPELL_DISPELLABLE_YES"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+
+        "AbilitySharedCooldown"		"blademail"
+
+		"AbilityCooldown"			"25"
+		"AbilityManaCost"			"75"
+		"AbilityCastRange"			"500"
+		//"ItemDisplayCharges"		"1"
+
+		"AbilityValues"
+		{
+			"all_stats"			"5"
+			"health_regen"		"20"
+			"magic_res"			"12"
+			"enemy_redirect"	"50" // %
+			"ally_redirect"		"20"
+			"duration"			"7"
+		}
+	}
+
+	"item_blade_mail" { "AbilitySharedCooldown" "blademail" }
+
+	"item_recipe_artisan_keepsake" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_artisan_keepsake"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"800" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_artisan_keepsake" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_ring_of_protection;item_chainmail;item_ring_of_health"
+    	}
+	}
+
+	"item_artisan_keepsake"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_artisan_keepsake"
+		"AbilityTextureName"        "artisan_keepsake"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_BUILDING"
+
+		"AbilityCastRange"		"1500"
+
+		"AbilityCooldown"		"60"
+		"AbilityManaCost"		"0"
+
+		"AbilityValues"
+		{
+			"health_regen"		"8"
+			"armour"			"8"
+			"active_regen"		"40"
+			"duration"			"20"
+			"reduction"			"25"
+			"aura_regen"		"5"
+			"radius" {
+				"value"	"600"
+				"affected_by_aoe_increase"		"1"
+			}
+		}
+	}
+
+	"item_recipe_nimble_edge" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_nimble_edge"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"250" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_nimble_edge" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_wind_lace;item_broadsword"
+    	}
+	}
+
+	"item_nimble_edge"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_nimble_edge"
+		"AbilityTextureName"        "nimble_edge"
+		"ItemQuality"				"uncommon"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityCooldown"		"8"
+
+		"AbilityValues"
+		{
+			"damage"			"20"
+			"movespeed"			"15"
+			"bonus_movespeed"	"10"
+			"duration"			"1.2"
+			"heal" {
+				"value" "40"
+				"apply_effectiveness" "1"
+			}
+		}
+	}
+
+	"item_recipe_magical_effuser" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_magical_effuser"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"350" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_magical_effuser" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_corrupted_jewel;item_energy_booster;item_splintmail"
+    	}
+	}
+
+	"item_magical_effuser"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_magical_effuser"
+		"AbilityTextureName"        "magical_effuser"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AOE"
+
+		"AbilityCooldown"			"2"
+		"AbilitySharedCooldown"		"magem"
+
+		"AbilityValues"
+		{
+			"int"				"8"
+			"armour"			"8"
+			"mana"				"300"
+			"max_mana"			"12"
+			"manacost"			"12"
+			"min_cost"			"10"
+			"mana_damage_min" {
+				"value"		"20"
+				"CalculateSpellDamageTooltip" "1"
+			}
+			"mana_damage_max" {
+				"value"		"80"
+				"CalculateSpellDamageTooltip" "1"
+			}
+			"min_radius"	 {
+				"value"		"200"
+				"affected_by_aoe_increase" "1"
+			}
+			"radius"	 {
+				"value"		"550"
+				"affected_by_aoe_increase" "1"
+			}
+		}
+	}
+
+	"item_recipe_empyrean_gauntlet" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_empyrean_gauntlet"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"575" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_empyrean_gauntlet" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_helm_of_iron_will;item_ogre_axe;item_claymore"
+    	}
+	}
+
+	"item_empyrean_gauntlet"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_empyrean_gauntlet"
+		"AbilityTextureName"        "empyrean_gauntlet"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		//"AbilityCooldown"		"30"
+		//"AbilityManaCost"		"60"
+
+		"AbilityValues"
+		{
+			"str"				"12"
+			"damage"			"20"
+			"armour"			"5"
+			"health_regen"		"5"
+			"hp_damage"			"1.2"
+			"illu_damage"		"50" // %
+			//"duration"			"8.0"
+			//"base_shield"		"300"
+			//"str_shield"		"1.8"
+		}
+	}
+
+	"item_recipe_malignan" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_malignan"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"450" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_malignan" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_mask_of_madness;item_ruthless_dagger;item_demon_edge"
+    	}
+	}
+
+	"item_malignan"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_malignan"
+		"AbilityTextureName"        "malignan"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCooldown"			"16"
+		"AbilityManaCost"			"50"
+
+		"AbilityValues"
+		{
+			"damage"			"90"
+			"attack_speed"		"20"
+			"chance" {
+				"value"	"40"
+				"apply_effectiveness"	"1"
+			}
+			"proc_damage" {
+				"value"	"200"
+				"apply_effectiveness"	"1"
+			}
+			"bleed" {
+				"value"	"20"
+				"apply_effectiveness" "0"
+			}
+			"duration"			"3"
+			"tick_rate"			"0.5"
+			"vamp"				"40"
+			"vamp_creep"		"25"
+			"active_duration" 	"6"
+			"movespeed"			"15"
+			"movespeed_r"		"8"
+			"slow_resist"		"30"
+			"slow_resist_r"		"15"
+			"minus_armour"		"7"
+			"active_attack_speed"		"120"
+			"active_chance"		"100"
+			//"creep_lifesteal"	"70" // -%
+		}
+	}
+
+	"item_recipe_scavenger_jewel" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_scavenger_jewel"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"75" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_scavenger_jewel" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_quelling_blade;item_buckler"
+    	}
+	}
+
+	"item_scavenger_jewel"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_scavenger_jewel"
+		"AbilityTextureName"        "scavenger_jewel"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCooldown"			"8"
+		"ItemInitialCharges"		"0"
+		"ItemDisplayCharges"		"1"
+		"ItemRequiresCharges" 		"1"
+		//"ItemPermanent"				"1"
+		
+		"AbilityValues"
+		{
+			"attack_speed"		"10"
+			"stats"				"5"
+			"onhit_min"			"15"
+			"onhit_perc"		"4"
+			"hp_regen_stack"	"0.2"
+			"mana_regen_stack"	"0.1"
+			"max_stacks"		"12"
+			"active_heal"		"30"
+		}
+	}
+
+	"item_recipe_thunderfist" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_thunderfist"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"825" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_thunderfist" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_maelstrom;item_basher"
+    	}
+	}
+
+	"item_thunderfist"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_thunderfist"
+		"AbilityTextureName"        "thunderfist"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetFlags" 	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+
+		"AbilityCastRange"			"0"
+		"AbilityCooldown"			"40"
+		"AbilityManaCost"			"125"
+
+		"AbilityValues"
+		{
+			"attack_speed"		"30"
+			"damage"			"60"
+			"str"				"15"
+			"chance" {
+				"value"	"25"
+				"apply_effectiveness" "1"
+			}
+			"ranged_chance" {
+				"value"	"15"
+				"apply_effectiveness" "1"
+			}
+			"chain_damage"		"120"
+			"stun_duration"		"1.2"
+			"secondary_stun"	"0.2"
+			"chain_targets"		"5"
+			"chain_range"		"650"
+			"active_targets"	"3"
+			"active_radius"	{
+				"value"	"300"
+				"affected_by_aoe_increase"		"1"
+			}
+			"bash_cooldown"		"2.0"
+			"chain_delay"		"0.2"
+			"knockup_duration"	"0.5"
+			"knockup_height"	"125"
+		}
+	}
+
+	"item_recipe_mountain_carver" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_mountain_carver"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"2000" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_mountain_carver" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_bfury"
+    	}
+	}
+
+	"item_mountain_carver"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_mountain_carver"
+		"AbilityTextureName"        "mountain_carver"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCastRange"			"0"
+		"AbilityCooldown"			"8"
+		"AbilityManaCost"			"0"
+
+		"AbilityValues"
+		{
+			"damage"			"60"
+			//"attack_speed"		"40"
+			"health_regen"		"8"
+			"mana_regen"		"3"
+			"active_aoe" {
+				"value"	"300"
+				"affected_by_aoe_increase"		"1"
+			}
+			"active_damage"	{
+				"value"	"60"
+				"CalculateSpellDamageTooltip"	"0"
+			}	
+			"cleave_aoe" {
+				"value"	"375"
+				"affected_by_aoe_increase"		"1"
+			}
+			"cleave_damage"	{
+				"value"	"75" // % of attack damage to deal
+				"CalculateSpellDamageTooltip"	"0"
+			}
+		}
+	}
+
+	"item_recipe_timewinder" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_timewinder"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"1100" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_timewinder" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_quarter_staff_c;item_oblivion_staff;item_ultimate_orb"
+    	}
+	}
+
+	"item_timewinder"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_timewinder"
+		"AbilityTextureName"        "timewinder"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"proc_damage"		"120"
+			"attack_speed"		"40"
+			"str"				"16"
+			"agi"				"16"
+			"int"				"25"
+			"mana_regen"		"2"
+			"cooldown"			{
+				"value"	"20" // %
+				"apply_effectiveness" "1"
+			}
+			"hero_max"			{
+				"value"	"4"
+				"apply_effectiveness" "0"
+			}
+			"creep_max"			{
+				"value"	"1"
+				"apply_effectiveness" "0"
+			}
+			"chance" {
+				"value"	"30"
+				"apply_effectiveness" "1"
+			}
+		}
+	}
+
+	"item_assassin_contract"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_assassin_contract"
+		"AbilityTextureName"        "assassin_contract"
+		"ItemQuality"				"uncommon"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"ItemCost"					"1000"
+		"ItemInitialCharges"		"0"
+		"ItemDisplayCharges"		"1"
+		//"ItemRequiresCharges" 		"1"
+
+		"AbilityValues"
+		{
+			"gold"				"3"
+			"gold_bonus"		"800"
+			"hero_kill"			"30"
+			"building_kill"		"50"
+			"ward_kill"			"10"
+			"roshan_kill"		"50"
+			"creep_kill"		"1"
+			"init_charges"		"200"
+		}
+	}
+
+	"item_recipe_stalkers_fangs" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_stalkers_fangs"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_stalkers_fangs" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_blight_stone;item_gloves;item_quarter_staff_c"
+    	}
+	}
+
+	"item_stalkers_fangs"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_stalkers_fangs"
+		"AbilityTextureName"        "stalkers_fangs"
+		"ItemQuality"				"uncommon"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		
+		"AbilityValues"
+		{
+			"atk_speed"				"30"
+			"delay"					"3.5"
+			"armour_reduction" {
+				"value"	"4"
+				"apply_effectiveness" "1"
+			}
+			"debuff_duration"		"8"
+			"proc_damage" {
+				"value"	"100"
+				"apply_effectiveness" "1"
+			}
+		}
+	}
+
+	"item_recipe_soul_siphon" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_soul_siphon"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"450" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_soul_siphon" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_chainmail;item_ring_of_tarrasque;item_soul_booster"
+    	}
+	}
+
+	"item_soul_siphon"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_soul_siphon"
+		"AbilityTextureName"        "soul_siphon"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCastRange"			"0"
+		"AbilityCooldown"		"30.0"
+		"AbilityManaCost"		"100"
+
+		"AbilityValues" 
+		{
+			"armour"			"5"
+			"health_regen"		"15"
+			"health"			"500"
+			"mana"				"450"
+			"radius" {
+				"value"	"750"
+				"affected_by_aoe_increase"		"1"
+			}
+			"passive_redirect"	"10" // %
+			"active_redirect"	"75" // %
+			"duration"			"5"
+		}
+	}
+
+	"item_recipe_vis_gullion" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_vis_gullion"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_vis_gullion" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_tiara_of_selemene;item_aether_lens"
+    	}
+	}
+
+	"item_vis_gullion"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_vis_gullion"
+		"AbilityTextureName"        "vis_gullion"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_BOTH"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+
+		"AbilityCastRange"			"1000"
+		"AbilityCooldown"			"12.0"
+		"AbilityManaCost"			"80"
+
+		"AbilityValues"
+		{
+			"mana"				"400"
+			"mana_regen"		"10"
+			"cast_range"		"250"
+			"mana_use"			"15" // % increase
+			"duration"			"6"
+			"aoe_bonus"			"50" // currently broken
+		}
+	}
+
+	"item_recipe_manacopia" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_manacopia"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"300" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_manacopia" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+    	    "01" "item_tiara_of_selemene;item_kaya"
+    	}
+	}
+
+	"item_manacopia"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_manacopia"
+		"AbilityTextureName"        "manacopia"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityCooldown"			"30"
+		//"AbilityHealthCost"         "200"
+
+		"AbilityValues"
+		{
+			"int"					"20"
+			"mana_regen"			"6"
+			"spell_amp"				"8"
+			"spell_amp_bonus"		"6"
+			"mana_regen_amp"		"33"
+			"perc_to_mana"			"40"
+			"creep_conversion"		"25"
+			"duration"				"8"
+		}
+	}
+
+	"item_recipe_seraphim_globe" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_seraphim_globe"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"775" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_seraphim_globe" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_fluffy_hat;item_headdress;item_splintmail"
+    	}
+	}
+
+	"item_seraphim_globe"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_seraphim_globe"
+		"AbilityTextureName"        "item_seraphim_globe_2"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"FightRecapLevel"           "2"
+        //"AbilityCastRange"          "1200"
+
+        "ItemAlertable"                 "1"
+        "ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
+        "SuggestLategame"               "1"
+
+		"AbilityValues"
+		{
+			"health"				"150"
+			"aura_regen"			"4.5"
+			"armour"				"8"
+			"wisp_heal"				"50"
+			"heal_amp"				"15"
+			"duration"				"6"
+			"internal_cd"			"2.0"
+			"wisp_movespeed"		"1300"
+			"wisp_building"			"10"
+            "radius"           
+            {
+                "value"     "1200"
+                "affected_by_aoe_increase"  "1"
+            }
+        }
+    }
+
+	"item_recipe_warden_eye" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_warden_eye"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"350" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_warden_eye" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_ruby;item_helm_of_iron_will;item_platemail"
+    	}
+	}
+
+	"item_warden_eye"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_warden_eye"
+		"AbilityTextureName"        "warden_eye"
+		"ItemQuality"				"rare"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "magem"
+
+		"AbilityCooldown"			"8"
+
+		"AbilityValues"
+		{
+			"str"					"8"
+			"health_regen"			"4"
+			"armour"				"15"
+			"magem_damage"			"80"
+			"magem_bonus_damage"	"5" // perc
+			"shield"				"15" // perc
+			"movespeed"				"20"
+			"slow_res"				"50"
+			"duration"				"4"
+		}
+	}
+
+	"item_recipe_coven_mordiggian" 
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_coven_mordiggian"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"2350" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_coven_mordiggian" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_mask_of_madness;item_armlet"
+    	}
+	}
+
+	"item_coven_mordiggian"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_coven_mordiggian"
+		"AbilityTextureName"        "coven_mordiggian"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+
+		"AbilityValues"
+		{
+			"damage"			"50"
+			"attack_speed"		"60"
+			"armour"			"8"
+			"health_regen"		"10"
+			"movespeed"			"30"
+			"active_damage" {
+				"value"	"50"
+				"CalculateSpellDamageTooltip" "0"
+			}
+			"active_str"		"30"
+			"active_slow_res"	"35" // %
+			"active_attack_speed" "80"
+			"active_drain"		"4.5" // %
+			"lifesteal"			"25" // %
+			"perc_lifesteal"	"10" // %
+			"creep_lifesteal"	"40" // -%
+			"increase"			"10" // %
+			"hero_increase"		"40" // %
+			"increase_duration" "5"
+		}
+	}
+
+	"item_quarter_staff_c"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_quarter_staff_c"
+		"AbilityTextureName"        "item_quarter_staff_c"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"ItemCost"					"1000"
+
+		"AbilityValues"
+		{
+			"proc_damage" 			"80"
+			"proc_chance"	{
+				"value"		"30"
+				"apply_effectiveness"	"1"
+			}
+		}
+	}
+
+	"item_recipe_ofrenda_c"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_ofrenda_c"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"200" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_ofrenda_c" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_yasha;item_revenants_brooch"
+    	}
+	}
+
+	"item_ofrenda_c"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_ofrenda_c"
+		"AbilityTextureName"        "ofrenda_c"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityCooldown"		"17.0"
+
+		"AbilityValues"
+		{
+			"damage"			"40"
+			"atk_speed"			"20"
+			"agi"				"16"
+			"movespeed"			"10"
+			"spell_vamp"		"20"
+			"proc_chance"		"40" 
+			"proc_damage"		"80"
+			"onhit_cd"			"1"
+			"reduction"			"50"
+			"proc_duration"		"5"
+		}
+	}
+
+	"item_recipe_wrath_ruin"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_wrath_ruin"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"1000" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_wrath_ruin" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_ruby;item_echo_sabre;item_sange"
+    	}
+	}
+
+	"item_wrath_ruin"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_wrath_ruin"
+		"AbilityTextureName"        "wrath_ruin"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilitySharedCooldown"     "echo_sabre"
+
+		"AbilityCooldown"		"5"
+
+		"AbilityValues"
+		{
+			"damage"			"25"
+			"str"				"38"
+			"mana_regen"		"2.0"
+			"slow_res"			"30"
+			"restoration"		"12"
+			"move_slow"			"100"
+			"slow_duration"		"0.8"
+			"echo_speed"		"490"
+			//"proc_damage"		"50"
+			//"bonus_damage"		"2"
+			"cd_threshold"		"2.0"
+			"cd_advance"		"2"
+		}
+	}
+
+	"item_recipe_command_staff"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_asumins_glorifier"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"250" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_command_staff" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_force_staff;item_ultimate_orb"
+    	}
+	}
+
+	"item_command_staff"
+	{
+		"BaseClass"                 	"item_lua"
+        "ScriptFile"                	"items/item_command_staff"
+		"AbilityTextureName"        	"asumins_glorifier"
+		"ItemQuality"					"artifact"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_VECTOR_TARGETING"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_BOTH | DOTA_UNIT_TARGET_TEAM_CUSTOM"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_CUSTOM"
+        "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_NO"
+        "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
+        "AbilitySharedCooldown"         "force"
+
+		"AbilityCastRange"              "650"
+        "AbilityCastPoint"              "0.0"
+        "AbilityCooldown"               "18"
+
+        "AbilityManaCost"               "200"
+        //"ItemShopTags"                  "int;damage;hard_to_tag;mobility;escape;save"
+        "ItemDeclarations"              "DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
+        
+        "AbilityValues"
+        {
+			"str"					"15"
+			"agi"					"15"
+            "int"       			"25"
+            "health"          		"200"
+            "distance"           	"600"
+            "enemy_cast_range"		"850"
+            "push_time"				"0.5"
+        }
+	}
+
+	"item_recipe_shine_blade"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_shine_blade"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"900" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_shine_blade" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_claymore;item_blitz_knuckles"
+    	}
+	}
+
+	"item_shine_blade"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_shine_blade"
+		"AbilityTextureName"        "shine_blade"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_AOE"
+        "SpellDispellableType"      "SPELL_DISPELLABLE_YES"
+
+		"AbilityManaCost"		"75"
+		"AbilityCooldown"		"25"
+
+		"AbilityValues"
+		{
+			"damage"			"25"
+			"atk_speed"			"35"
+			"duration"			"6"
+			"debuff_duration"	"5"
+			"bonus_damage"		"40"
+			"movespeed"			"20"
+			"radius" {
+				"value"			"750"
+				"affected_by_aoe_increase"		"1"
+			}			
+		}
+	}
+
+	"item_recipe_soul_mirror"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_soul_mirror"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"500" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_soul_mirror" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_diadem;item_soul_booster"
+    	}
+	}
+
+	"item_soul_mirror"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_soul_mirror"
+		"AbilityTextureName"        "soul_mirror"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"     "DOTA_UNIT_TARGET_TEAM_BOTH | DOTA_UNIT_TARGET_TEAM_CUSTOM"
+        "AbilityUnitTargetType"     "DOTA_UNIT_TARGET_HERO"
+
+		"AbilityCastRange"			"1200"
+		"AbilityManaCost"			"150"
+		"AbilityCooldown"			"30"
+
+		"AbilityValues"
+		{
+			"all"				"6"
+			"health"			"450"
+			"mana"				"450"
+			"duration"			"8"
+			"i_frame"			"0.7"
+			"ally_i_frame"		"0.1"
+			"illu_damage"		"25"
+			"illu_taken"		"250"
+			"bounty"			"50"
+		}
+	}
+
+	"item_recipe_weightless"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_weightless"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"475" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_weightless" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_wind_lace;item_talisman_of_evasion"
+    	}
+	}
+
+	"item_weightless"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_weightless"
+		"AbilityTextureName"        "weightless"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"movespeed"				"20"
+			"evasion"				"20"
+			"threshold"				"400"
+			"delay"					"3"
+			"linger"				"1.2"
+			"slow_res"				"75"
+		}
+	}
+
+	"item_recipe_tainted_visage"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_tainted_visage"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_tainted_visage" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_robe;item_voodoo_mask;item_energy_booster"
+    	}
+	}
+
+	"item_tainted_visage"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_tainted_visage"
+		"AbilityTextureName"        "tainted_visage"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE "
+        "SpellDispellableType"      "SPELL_DISPELLABLE_YES"
+
+		"AbilityCooldown"			"20"
+		"AbilityManaCost"			"70"
+
+		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_ALWAYS"
+
+		"AbilityValues"
+		{
+			"int"					"6"
+			"mana"					"250"
+			"spell_vamp"			"20"
+			"movespeed"				"10"
+			"cast_speed"			"20"
+			"duration"				"6"
+			"magic_res"				"30"
+			"spell_amp"				"12"
+		}
+	}
+
+	"item_recipe_negator"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_mind_breaker"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"500" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_negator" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_diffusal_blade;item_vanguard"
+    	}
+	}
+
+	"item_negator"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_negator"
+		"AbilityTextureName"        "item_negator"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+        "SpellDispellableType"      "SPELL_DISPELLABLE_YES"
+
+		"AbilitySharedCooldown"		"diffusal"
+
+		"AbilityCooldown"			"15"
+		"AbilityManaCost"			"70"
+
+		"AbilityValues"
+		{
+			"agi"					"15"
+			"int"					"10"
+			"health"				"250"
+			"health_regen"			"5"
+			"block_chance"			"60"
+			"block_damage"			"20"
+			"duration"				"4"
+			"slow"					"100"
+			"manaburn" {
+				"value" "40"
+				"apply_effectiveness" "1"
+			}
+			"damage_per_mana"		"1"
+		}
+	}
+
+	"item_recipe_hazer"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_hazer"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"750" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_hazer" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_yasha;item_demon_edge"
+    	}
+	}
+
+	"item_hazer"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_hazer"
+		"AbilityTextureName"        "hazer"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_AOE"
+		
+		"AbilityCastRange"			"450"
+		"AbilityCooldown"			"20"
+		"AbilityManaCost"			"100"
+
+		"AbilityValues"
+		{
+			"damage"				"40"
+			"agi"					"18"
+			"attack_speed" 			"20"
+			"perc_movespeed"		"10"
+			"radius" {
+				"value"	"325"
+				"affected_by_aoe_increase" "1"
+			}
+			"duration"				"6"
+			"evasion"				"100"
+		}
+	}
+
+	"item_recipe_full_staff"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_full_staff"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_full_staff" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_quarterstaff;item_quarter_staff_c"
+    	}
+	}
+
+	"item_full_staff"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_full_staff"
+		"AbilityTextureName"        "item_full_staff"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"AbilityValues"
+		{
+			"damage"				"10"
+			"attack_speed"			"10"
+			"proc_damage" 			"80"
+			"proc_chance"	{
+				"value"		"30"
+				"apply_effectiveness"	"1"
+			}
+		}
+	}
+
+	"item_sustain_ring"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_sustain_ring"
+		"AbilityTextureName"        "sustain_ring"
+		"ItemQuality"				"common"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		"ItemCost"					"450"
+
+		"AbilityValues"
+		{
+			"health_regen"				"1.5"
+			"mana_regen"				"0.5"
+			"bonus_health_regen"		"2"
+			"hp_threshold"				"60"
+		}
+	}
+
+	"item_recipe_mimic_star"
+	{
+    	"BaseClass"           		"item_datadriven"
+    	"AbilityTextureName"		"item_recipe_mimic_star"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+    	"ItemRecipe"          		"1" //destroyed after combine
+   	 	"ItemCost"            		"500" //if its 0, it will combine without needing a recipe.
+    	"ItemResult"          		"item_mimic_star" //the result of combining the ItemRequirements
+    	"ItemRequirements"
+    	{
+			"01" "item_deft_jade;item_full_staff;item_relic"
+    	}
+	}
+
+	"item_mimic_star"
+	{
+		"BaseClass"                 "item_lua"
+        "ScriptFile"                "items/item_mimic_star"
+		"AbilityTextureName"        "mimic_star"
+		"ItemQuality"				"artifact"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		
+		"AbilityCooldown"			"4"
+
+		"AbilityValues"
+		{
+			"damage"				"70"
+			"agi"					"10"
+			"attack_speed" 			"15"
+			"magem_damage"			"80" // proc damage (magem)
+			"chance" {
+				"value"	"30"
+				"apply_effectiveness"	"1"
+			}
+			"attack_potency"		"25"
+			"proc_damage"			"80"
+			"proc_delay"			"0.2"
+		}
+	}
+
+	// ======================================================
+
+	//"item_aghanims_shard"
+	//{
+	//	// General
+	//	//-------------------------------------------------------------------------------------------------------------
+	//	"ID"							"609"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+	//	"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+//		"ItemCost"						"1400"
+//		"ItemShopTags"					"int;str;agi;mana_pool;health_pool;hard_to_tag"
+//		"ItemQuality"					"rare"
+//		"ItemAliases"					"ags;shard;aghanim's shard;aghs"
+		//"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"		// heroes for whom this is a problem solve it in their code - ogre magi, meepo
+
+		
+//		"ItemPermanent"					"0"
+//		"ItemStockTime"					"-1"			  
+//		"ItemStockInitial"				"1"
+//		"ItemStockMax"					"69"
+//		"ItemInitialStockTime"			"0"
+//		"ItemInitialStockTimeTurbo"		"0"
+//	}	
+}
