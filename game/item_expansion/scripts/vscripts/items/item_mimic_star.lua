@@ -53,9 +53,7 @@ function modifier_item_mimic_star:DeclareFunctions()
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
         MODIFIER_PROPERTY_STATS_AGILITY_BONUS,
         MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
-        MODIFIER_EVENT_ON_ATTACK_RECORD,
-        MODIFIER_PROPERTY_PROCATTACK_BONUS_DAMAGE_PHYSICAL,
-        MODIFIER_EVENT_ON_ATTACK_RECORD_DESTROY
+        MODIFIER_EVENT_ON_ATTACK_LANDED
     } 
 end
 
@@ -63,14 +61,20 @@ function modifier_item_mimic_star:GetModifierPreAttack_BonusDamage() return self
 function modifier_item_mimic_star:GetModifierBonusStats_Agility() return self.agi end
 function modifier_item_mimic_star:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 
-function modifier_item_mimic_star:GetModifierProcAttack_BonusDamage_Physical(keys)
+function modifier_item_mimic_star:OnAttackLanded(keys)
     if not IsServer() then return 0 end
     if keys.target:IsBuilding() then return end
     local chance = self:GetAbility():GetSpecialValueFor("chance")
     if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GENERIC, keys.attacker) then
         SendOverheadEventMessage(nil, OVERHEAD_ALERT_DAMAGE, keys.target, self.proc_damage, nil)
         self:GetAbility():ProcMimic(keys.target)
-        return self.proc_damage
-    end           
-    return 0
+        
+        ApplyDamage(
+            victim = keys.target,
+            attacker = keys.attacker,
+            damage = self.proc_damage,
+            damage_type = DAMAGE_TYPE_PHYSICAL,
+            ability = self:GetAbility()
+        )
+    end
 end

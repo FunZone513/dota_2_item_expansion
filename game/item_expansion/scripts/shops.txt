@@ -17,13 +17,13 @@
         "item"      "item_blood_grenade"
         "item"      "item_dust"
 
+        "item"      "item_warrior_portent" 
+        "item"      "item_rogue_portent"  
+        "item"      "item_arcanist_portent"  
+        "item"      "item_gale_portent"   
+
         "item"      "item_bottle"
         "item"      "item_infused_raindrop"
-        "item"      "item_warrior_portent"     
-        "item"      "item_arcanist_portent"
-             
-        "item"      "item_rogue_portent"     
-        "item"      "item_gale_portent"   
         "item"      "item_aghanims_shard"    
     }
 
@@ -106,30 +106,30 @@
 
         "item"      "item_fae_cage"
         "item"      "item_ruby"
-        "item"      "item_corrupted_jewel"
         "item"      "item_deft_jade"
+        "item"      "item_corrupted_jewel"
 
         "item"      "item_power_treads"
         "item"      "item_soul_ring"
         "item"      "item_orb_of_corrosion"
-        "item"      "item_orb_of_contagion"
-
-        "item"      "item_bloodslinger"     
+        "item"      "item_bloodslinger" 
+    
         "item"      "item_phase_boots"
         "item"      "item_falcon_blade"
-        "item"      "item_stalkers_fangs"
-
+        "item"      "item_orb_of_contagion"
         "item"      "item_nimble_edge"
+
+
+        "item"      "item_travel_boots"
         "item"      "item_pers"  
         "item"      "item_oblivion_staff"
-        "item"      "item_travel_boots"
+        "item"      "item_goliath_trinket"
 
         "item"      "item_weightless"
-        "item"      "item_goliath_trinket"
         "item"      "item_mask_of_madness"
         "item"      "item_tainted_visage"
-
         "item"      "item_hand_of_midas"
+
         "item"      "item_moon_shard"       
     }
 
@@ -139,31 +139,30 @@
         "item"      "item_ring_of_basilius"
         "item"      "item_headdress"
         "item"      "item_urn_of_shadows"
-        "item"      "item_trappers_gear"
-
         "item"      "item_tranquil_boots"
+
         "item"      "item_arcane_boots"
         "item"      "item_mekansm"
         "item"      "item_essence_distiller"
-
         "item"      "item_ancient_janggo"
-        "item"      "item_warding_banner"
-        "item"      "item_trappers_cloak"
-        "item"      "item_artisan_keepsake"
 
-        "item"      "item_seraphim_globe"
-        "item"      "item_force_staff"
+        "item"      "item_trappers_gear"
         "item"      "item_guardian_greaves"
         "item"      "item_spirit_vessel"
-
         "item"      "item_boots_of_bearing"    
-        "item"      "item_weakpointer"
-        "item"      "item_caduceus"
-        "item"      "item_holy_locket"
 
+        "item"      "item_force_staff"
+        "item"      "item_holy_locket"
         "item"      "item_glimmer_cape"
-        "item"      "item_pipe"
+        "item"      "item_warding_banner"
+
+        "item"      "item_caduceus"
+        "item"      "item_seraphim_globe"
+        "item"      "item_weakpointer"
+        "item"      "item_artisan_keepsake"
+
         "item"      "item_command_staff"
+        "item"      "item_pipe"
     }
 
     "magics" // Magical
@@ -173,15 +172,15 @@
         "item"      "item_cyclone"  
         "item"      "item_meteor_hammer"
 
-        "item"      "item_magical_effuser"
-        "item"      "item_manacopia"
         "item"      "item_bloodstone"
         "item"      "item_gungir"
-
         "item"      "item_wind_waker"
         "item"      "item_starforge"
+        
         "item"      "item_aether_lens"
         "item"      "item_phylactery"
+        "item"      "item_magical_effuser"
+        "item"      "item_manacopia"
 
         "item"      "item_dagon"
         "item"      "item_orchid"
@@ -190,10 +189,10 @@
 
         "item"      "item_octarine_core"
         "item"      "item_bloodthorn"
-        "item"      "item_plight_bringer"
-        "item"      "item_afterburner"
-
         "item"      "item_ultimate_scepter_2"
+        "item"      "item_plight_bringer"
+
+        "item"      "item_afterburner"
         "item"      "item_refresher"
         "item"      "item_ethereal_blade"
         "item"      "item_sheepstick"
@@ -214,10 +213,10 @@
         "item"      "item_crimson_guard"
         "item"      "item_berserkers_sabatons"
 
-        "item"      "item_obsidian_pauldrons"
+        "item"      "item_ristuls_devotion"
         "item"      "item_vicarious_soul"
         "item"      "item_warden_eye"
-        "item"      "item_ristuls_devotion"
+        "item"      "item_obsidian_pauldrons"
 
         "item"      "item_blade_mail"       
         "item"      "item_helm_of_the_dominator"
@@ -254,26 +253,25 @@
         "item"      "item_mage_slayer"
         "item"      "item_heavens_halberd"
         "item"      "item_desolator"
-        "item"      "item_bfury"
+        "item"      "item_shine_blade"
 
-        "item"      "item_ruthless_dagger"
+        "item"      "item_bfury"
         "item"      "item_skypiercer"
         "item"      "item_whittler"
-        "item"      "item_mountain_carver"
-        
-        "item"      "item_malignan"   
-        "item"      "item_nullifier"
-        "item"      "item_manta"
-        "item"      "item_radiance"
+        "item"      "item_ruthless_dagger"
 
-        "item"      "item_full_staff"
+        "item"      "item_mountain_carver"
+        "item"      "item_nullifier" 
+        "item"      "item_manta"
+        "item"      "item_malignan"  
+
+        "item"      "item_radiance"
+        "item"      "item_vanity_trident"
         "item"      "item_monkey_king_bar"
-        "item"      "item_recurve_bow"
         "item"      "item_satanic"
 
-        "item"      "item_vanity_trident"
         "item"      "item_butterfly"  
-        "item"      "item_mimic_star"      
+        "item"      "item_mimic_star" 
         "item"      "item_rapier"
     }
         
@@ -303,13 +301,14 @@
         "item"      "item_wrath_ruin"
         "item"      "item_negator"
         "item"      "item_timewinder"
-        "item"      "item_overwhelming_blink"
+        "item"      "item_recurve_bow"
 
+        "item"      "item_overwhelming_blink"
         "item"      "item_swift_blink"      
         "item"      "item_arcane_blink"
         "item"      "item_skadi"
+
         "item"      "item_thunderfist"
-        
         "item"      "item_hazer"
         "item"      "item_divine_insignia"
     }

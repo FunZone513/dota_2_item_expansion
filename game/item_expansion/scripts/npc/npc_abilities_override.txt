@@ -25,4 +25,10 @@
 
     // red ledger is just this but better
     "item_assassin_contract" "REMOVE"
+
+    // serves no purpose atm
+    "item_stalkers_fangs" "REMOVE"
+
+    // too much of a meme
+    "item_full_staff" "REMOVE"
 }

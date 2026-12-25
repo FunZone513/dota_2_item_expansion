@@ -517,7 +517,6 @@
 		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
 
 		"ItemCost"					"240"
-		"ItemInitialCharges"		"2"
 		"ItemDisplayCharges"		"1"
 		"ItemRequiresCharges" 		"1"
 
@@ -526,6 +525,7 @@
 			"mana_regen"		"8"
 			"health_regen"		"15"
 			"duration"			"8"
+			"ItemInitialCharges"		"2"
 		}
 	}
 
@@ -900,7 +900,7 @@
     	"ItemResult"          		"item_vanity_trident" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-    	    "01" "item_boots_of_elves;item_full_staff;item_mithril_hammer"
+    	    "01" "item_boots_of_elves;item_quarter_staff_c;item_mithril_hammer"
     	}
 	}
 
@@ -2341,7 +2341,7 @@
     	"ItemResult"          		"item_mimic_star" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-			"01" "item_deft_jade;item_full_staff;item_relic"
+			"01" "item_deft_jade;item_quarter_staff_c;item_relic"
     	}
 	}
 
@@ -2360,13 +2360,13 @@
 			"damage"				"70"
 			"agi"					"10"
 			"attack_speed" 			"15"
-			"magem_damage"			"80" // proc damage (magem)
+			"magem_damage"			"120" // proc damage (magem)
 			"chance" {
-				"value"	"30"
+				"value"	"40"
 				"apply_effectiveness"	"1"
 			}
 			"attack_potency"		"25"
-			"proc_damage"			"80"
+			"proc_damage"			"120"
 			"proc_delay"			"0.2"
 		}
 	}
