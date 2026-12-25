@@ -225,8 +225,44 @@ function ItemExpansion:InitGameMode()
 	
 	gamemode:SetThink( "OnThink", self, "GlobalThink", 2 )
 
+	gamemode:SetDamageFilter(ItemExpansion.DamageFilter, {})
+
 	-- hopefully stop the bots from tping to base on repeat?
 	--gamemode:SetExecuteOrderFilter( ItemExpansion.OrderFilter, self)
+end
+
+function ItemExpansion:DamageFilter(event)
+	local attacker = event.entindex_attacker_const and EntIndexToHScript(event.entindex_attacker_const)
+	
+	-- vis gullion spell crit
+	if attacker:HasModifier("modifier_item_vis_gullion") then
+		
+		if attacker:IsIllusion() then return true end -- no illusions >:(
+		
+		-- check if they have the item for sanity
+		local item = attacker:FindItemInInventory("item_vis_gullion")
+		if not item then return true end
+
+		-- filter out non-ability damage
+		local ability = event.entindex_inflictor_const and EntIndexToHScript(event.entindex_inflictor_const)
+		if not ability then return true end
+
+		-- filter out item damage
+		if ability:IsItem() then return true end
+
+		-- should at least be an increase (also filters out nil values)
+		local amp = item:GetSpecialValueFor("spell_damage")/100
+		if amp < 1 then return true end
+
+		--TODO: add the crit chance to the item
+		local chance = item:GetSpecialValueFor("chance")
+		if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GAME_2, attacker) then
+			print("increased", event.damage, event.damage * amp)
+			event.damage = event.damage * amp
+		end
+	end
+
+	return true
 end
 
 --[[

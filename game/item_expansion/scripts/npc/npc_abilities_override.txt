@@ -2,7 +2,7 @@
     // steps on the toes of crozier
     "item_soul_siphon" "REMOVE"
 
-    // broken
+    // temp, wip
     "item_vis_gullion" "REMOVE"
 
     // I don't like it

@@ -16,6 +16,15 @@ function item_mimic_star:ProcMimic(target)
         caster:PerformAttack(target, true, true, true, false, false, true, true)
         if break_mod ~= nil then break_mod:Destroy() end
         potency:Destroy()
+
+        SendOverheadEventMessage(nil, OVERHEAD_ALERT_DAMAGE, target, self:GetSpecialValueFor("proc_damage"), nil)
+        ApplyDamage(
+            victim = target,
+            attacker = self:GetCaster(),
+            damage = self:GetSpecialValueFor("proc_damage"),
+            damage_type = DAMAGE_TYPE_PHYSICAL,
+            ability = self
+        )
     end)
 end
 
@@ -30,11 +39,9 @@ function modifier_item_mimic_star:OnCreated()
     local ability = self:GetAbility()
     self.damage = ability:GetSpecialValueFor("damage")
     self.agi = ability:GetSpecialValueFor("agi")
-    self.attack_speed = ability:GetSpecialValueFor("attack_speed")
-    self.melee = ability:GetSpecialValueFor("attack_range_melee")
+    --self.attack_speed = ability:GetSpecialValueFor("attack_speed")
     
     if not IsServer() then return end
-    self.proc_damage = ability:GetSpecialValueFor("proc_damage")
     self.magem = self:GetParent():AddNewModifier(
         self:GetParent(), 
         ability, 
@@ -52,29 +59,20 @@ function modifier_item_mimic_star:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
         MODIFIER_PROPERTY_STATS_AGILITY_BONUS,
-        MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
+        --MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
         MODIFIER_EVENT_ON_ATTACK_LANDED
     } 
 end
 
 function modifier_item_mimic_star:GetModifierPreAttack_BonusDamage() return self.damage end
 function modifier_item_mimic_star:GetModifierBonusStats_Agility() return self.agi end
-function modifier_item_mimic_star:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
+--function modifier_item_mimic_star:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 
 function modifier_item_mimic_star:OnAttackLanded(keys)
     if not IsServer() then return 0 end
     if keys.target:IsBuilding() then return end
     local chance = self:GetAbility():GetSpecialValueFor("chance")
     if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GENERIC, keys.attacker) then
-        SendOverheadEventMessage(nil, OVERHEAD_ALERT_DAMAGE, keys.target, self.proc_damage, nil)
         self:GetAbility():ProcMimic(keys.target)
-        
-        ApplyDamage(
-            victim = keys.target,
-            attacker = keys.attacker,
-            damage = self.proc_damage,
-            damage_type = DAMAGE_TYPE_PHYSICAL,
-            ability = self:GetAbility()
-        )
     end
 end

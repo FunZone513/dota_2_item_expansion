@@ -17,7 +17,7 @@ function modifier_item_vanity_trident:OnCreated()
     local ability = self:GetAbility()
     self.agi = ability:GetSpecialValueFor("agi")
     self.damage = ability:GetSpecialValueFor("damage")
-    self.attack_speed = ability:GetSpecialValueFor("attack_speed")
+    --self.attack_speed = ability:GetSpecialValueFor("attack_speed")
     self.proc_count = ability:GetSpecialValueFor("proc_count")
     self.bat = ability:GetSpecialValueFor("bat")
 
@@ -38,7 +38,7 @@ function modifier_item_vanity_trident:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_STATS_AGILITY_BONUS,
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
-        MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
+        --MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
         MODIFIER_EVENT_ON_ATTACK_RECORD,
         MODIFIER_PROPERTY_PROCATTACK_BONUS_DAMAGE_PURE,
         MODIFIER_EVENT_ON_ATTACK_RECORD_DESTROY,
@@ -48,7 +48,7 @@ end
 
 function modifier_item_vanity_trident:GetModifierBonusStats_Agility() return self.agi end
 function modifier_item_vanity_trident:GetModifierPreAttack_BonusDamage() return self.damage end
-function modifier_item_vanity_trident:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
+--function modifier_item_vanity_trident:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 
 function modifier_item_vanity_trident:OnAttackRecord(keys)
     if not IsServer() then return end

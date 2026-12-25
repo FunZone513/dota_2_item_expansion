@@ -179,7 +179,8 @@
         
         "item"      "item_aether_lens"
         "item"      "item_phylactery"
-        "item"      "item_magical_effuser"
+        //"item"      "item_magical_effuser"
+        "item"      "item_vis_gullion"
         "item"      "item_manacopia"
 
         "item"      "item_dagon"

@@ -915,18 +915,17 @@
 		"AbilityValues"
 		{
 			"agi"					"10"
-			"damage"				"35"
-			"attack_speed"			"20"
+			"damage"				"30"
 			"proc_chance" {
 				"value" "50"
 				"apply_effectiveness" "1"
 			}
 			"proc_damage"{
-				"value" "60"
+				"value" "50"
 				"apply_effectiveness" "0"
 			}
 			"proc_damage_stacked"{
-				"value" "100"
+				"value" "80"
 				"apply_effectiveness" "0"
 			}
 			"proc_count"			"4"
@@ -1334,6 +1333,7 @@
 		"AbilityTextureName"        "malignan"
 		"ItemQuality"				"artifact"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
 
 		"AbilityCooldown"			"16"
 		"AbilityManaCost"			"50"
@@ -1681,11 +1681,11 @@
     	"AbilityTextureName"		"item_recipe_vis_gullion"
 		"Model"						"models/props_gameplay/recipe.vmdl"
     	"ItemRecipe"          		"1" //destroyed after combine
-   	 	"ItemCost"            		"0" //if its 0, it will combine without needing a recipe.
+   	 	"ItemCost"            		"600" //if its 0, it will combine without needing a recipe.
     	"ItemResult"          		"item_vis_gullion" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-    	    "01" "item_tiara_of_selemene;item_aether_lens"
+    	    "01" "item_corrupted_jewel;item_energy_booster;item_lesser_crit"
     	}
 	}
 
@@ -1695,22 +1695,22 @@
         "ScriptFile"                "items/item_vis_gullion"
 		"AbilityTextureName"        "vis_gullion"
 		"ItemQuality"				"rare"
-		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_BOTH"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
 
-		"AbilityCastRange"			"1000"
-		"AbilityCooldown"			"12.0"
-		"AbilityManaCost"			"80"
+		"AbilityCooldown"		"6"
 
 		"AbilityValues"
 		{
-			"mana"				"400"
-			"mana_regen"		"10"
-			"cast_range"		"250"
-			"mana_use"			"15" // % increase
-			"duration"			"6"
-			"aoe_bonus"			"50" // currently broken
+			"damage"			"40"
+			"int"				"10"
+			"mana"				"300"
+			"magem_damage"		"150"
+			"chance"			"30"
+			"crit_damage"		"180"
+			"spell_damage"		"140"
+			"regen_mult"		"5"
+			"duration"			"3"
 		}
 	}
 
@@ -2357,9 +2357,8 @@
 
 		"AbilityValues"
 		{
-			"damage"				"70"
+			"damage"				"65"
 			"agi"					"10"
-			"attack_speed" 			"15"
 			"magem_damage"			"120" // proc damage (magem)
 			"chance" {
 				"value"	"40"
