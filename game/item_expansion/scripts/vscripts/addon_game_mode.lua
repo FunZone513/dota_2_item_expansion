@@ -227,8 +227,8 @@ function ItemExpansion:InitGameMode()
 
 	gamemode:SetDamageFilter(ItemExpansion.DamageFilter, {})
 
-	-- hopefully stop the bots from tping to base on repeat?
-	--gamemode:SetExecuteOrderFilter( ItemExpansion.OrderFilter, self)
+	--TODO: need to make a game event for the hud error on pano side
+	gamemode:SetExecuteOrderFilter(ItemExpansion.OrderFilter, {})
 
 	LinkLuaModifier("modifier_resonance_handler", "internal/modifiers", LUA_MODIFIER_MOTION_NONE)
 	ListenToGameEvent("npc_spawned", function(event)
@@ -244,11 +244,6 @@ function ItemExpansion:InitGameMode()
 		local playerid = event.player_id -- int
 		local hero = event.hero_entindex and EntIndexToHScript(event.hero_entindex) -- handle
 		local item = event.item_entindex and EntIndexToHScript(event.item_entindex) -- handle
-		local item_id = event.item_ability_id -- int
-		local removed = event.removed -- bool
-		local dropped = event.dropped -- bool
-		local sold = event.sold -- bool
-		local sellback = event.in_sellback_windown -- bool --*(maybe be a typo for window)
 
 		-- sanity check
 		if not (hero ~= nil and item ~= nil) then return end
@@ -263,7 +258,7 @@ function ItemExpansion:InitGameMode()
 		if not item:IsResonanceItem() then return end
 
 		-- if the item is not in the inventory anymore
-		if removed or dropped or sold then
+		if event.removed or event.dropped or event.sold then
 			resonance:RemoveSource(item)
 			return
 		end
@@ -311,7 +306,44 @@ function ItemExpansion:DamageFilter(event)
 	return true
 end
 
---[[
+function ItemExpansion:OrderFilter( event )
+	-- idk if needed but only players should be sending orders so
+	if not event.issuer_player_id_const then return true end
+
+	-- check for orders we don't want to allow
+	local order = event.order_type
+	if order == DOTA_UNIT_ORDER_ATTACK_TARGET or
+	   --order == DOTA_UNIT_ORDER_CAST_TARGET or
+	   order == DOTA_UNIT_ORDER_MOVE_TO_TARGET then
+
+		-- only if theres a valid target
+		local target = event.entindex_target and EntIndexToHScript(event.entindex_target)
+		if not target or not target.HasModifier then return true end
+
+		-- check for haze interactions
+		if target:HasModifier("modifier_item_hazer_cloud") then
+			for i,unitindex in pairs(event.units) do
+				local unit = unitindex and EntIndexToHScript(unitindex)
+				if unit then
+
+					-- don't cancel orders on allies
+					if target:GetTeam() == unit:GetTeam() then return true end
+
+					-- cancel if we don't have the cloud
+					if not unit:HasModifier("modifier_item_hazer_cloud") then
+						--! need to make a custom event to send to panorama to do the error popup message
+						event.order_type = DOTA_UNIT_ORDER_NONE
+						return true
+					end
+				end
+			end
+		end
+	end	
+
+	return true
+end
+
+--[[ --? bot stuff
 function ItemExpansion:OrderFilter( event )
 	if not self._BotsEnabled then return true end
 
