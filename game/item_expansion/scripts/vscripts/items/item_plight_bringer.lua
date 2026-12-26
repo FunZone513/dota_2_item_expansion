@@ -4,43 +4,28 @@ LinkLuaModifier("modifier_item_plight_bringer_debuff", "items/item_plight_bringe
 LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_plight_bringer:GetIntrinsicModifierName() return "modifier_item_plight_bringer" end
 
+function item_plight_bringer:GetMagemDamage()
+    local base = self:GetSpecialValueFor("magem_damage")
+    local bonus = self:GetSpecialValueFor("magem_bonus_damage")
+    return base + (self:GetCaster():GetIntellect(false) * bonus)
+end
+
+function item_plight_bringer:ProcMagemOnhitEffect(keys)
+    keys.target:AddNewModifier(
+        self:GetCaster(), 
+        self, 
+        "modifier_item_plight_bringer_debuff", 
+        {duration = self:GetSpecialValueFor("debuff_duration")}
+    )
+end
+
 --====================================================================================================================
 
 modifier_item_plight_bringer = class({})
 function modifier_item_plight_bringer:IsHidden() return true end
 function modifier_item_plight_bringer:IsPermanent() return true end
 function modifier_item_plight_bringer:GetAttributes() return MODIFIER_ATTRIBUTE_MULTIPLE end
-
-function modifier_item_plight_bringer:OnCreated()
-    local ability = self:GetAbility()
-    self.int = ability:GetSpecialValueFor("int") 
-
-    if not IsServer() then return end
-    self.magem = self:GetParent():AddNewModifier(
-        self:GetParent(), 
-        ability, 
-        "modifier_item_magem_onhit", 
-        {}
-    )
-
-    self.magem.GetMagemDamage = function(self) 
-        local base = ability:GetSpecialValueFor("magem_damage")
-        local bonus = ability:GetSpecialValueFor("magem_bonus_damage")
-        return base + (self:GetParent():GetIntellect(false) * bonus)
-    end
-
-    self.magem.ProcMagemOnhitEffect = function(self, keys)
-        keys.target:AddNewModifier(
-            self:GetParent(), 
-            ability, 
-            "modifier_item_plight_bringer_debuff", 
-            {duration = ability:GetSpecialValueFor("debuff_duration")}
-        )
-    end
-        
-end
-
-function modifier_item_plight_bringer:OnDestroy() if IsServer() then self.magem:UpdateSource( self:GetAbility() ) end end
+function modifier_item_plight_bringer:OnCreated() self.int = self:GetAbility():GetSpecialValueFor("int") end
 
 function modifier_item_plight_bringer:DeclareFunctions() 
     return {

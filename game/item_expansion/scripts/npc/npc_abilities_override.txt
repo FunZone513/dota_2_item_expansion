@@ -2,10 +2,7 @@
     // steps on the toes of crozier
     "item_soul_siphon" "REMOVE"
 
-    // temp, wip
-    "item_vis_gullion" "REMOVE"
-
-    // I don't like it
+    // I don't like it (sabatons exists now)
     "item_coven_mordiggian" "REMOVE"
 
     // wizard hat exists now
@@ -31,4 +28,7 @@
 
     // too much of a meme
     "item_full_staff" "REMOVE"
+
+    // ass
+    "item_magical_effuser" "REMOVE"
 }

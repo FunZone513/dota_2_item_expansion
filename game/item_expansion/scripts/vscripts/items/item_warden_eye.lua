@@ -4,6 +4,21 @@ LinkLuaModifier("modifier_item_warden_eye_shield", "items/item_warden_eye", LUA_
 LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_warden_eye:GetIntrinsicModifierName() return "modifier_item_warden_eye" end
 
+function item_warden_eye:GetMagemDamage()
+    local base = self:GetSpecialValueFor("magem_damage")
+    local bonus = self:GetSpecialValueFor("magem_bonus_damage")/100
+    return base + (self:GetCaster():GetMaxHealth() * bonus)
+end
+
+function item_warden_eye:ProcMagemOnhitEffect(keys)
+    self:GetCaster():AddNewModifier(
+        self:GetCaster(), 
+        self, 
+        "modifier_item_warden_eye_shield", 
+        {duration = self:GetSpecialValueFor("duration")}
+    )
+end
+
 --====================================================================================================================
 
 modifier_item_warden_eye = class({})
@@ -16,33 +31,7 @@ function modifier_item_warden_eye:OnCreated()
     self.health_regen = ability:GetSpecialValueFor("health_regen")
     self.armour = ability:GetSpecialValueFor("armour")
     self.str = ability:GetSpecialValueFor("str")
-
-    if IsServer() then
-        self.bonus_mod = self:GetParent():AddNewModifier(self:GetParent(), ability, "modifier_item_warden_eye_bonus", {})
-        self.magem = self:GetParent():AddNewModifier(
-            self:GetParent(), 
-            ability, 
-            "modifier_item_magem_onhit", 
-            {}
-        )
-
-        self.magem.GetMagemDamage = function(self) 
-            local base = ability:GetSpecialValueFor("magem_damage")
-            local bonus = ability:GetSpecialValueFor("magem_bonus_damage")/100
-            return base + (self:GetParent():GetMaxHealth() * bonus)
-        end
-
-        self.magem.ProcMagemOnhitEffect = function(self, keys)
-            self:GetParent():AddNewModifier(
-                self:GetParent(), 
-                ability, 
-                "modifier_item_warden_eye_shield", 
-                {duration = ability:GetSpecialValueFor("duration")}
-            )
-        end
-    end
 end
-function modifier_item_warden_eye:OnDestroy() if IsServer() then self.magem:UpdateSource( self:GetAbility() ) end end
 
 function modifier_item_warden_eye:DeclareFunctions()
     return {

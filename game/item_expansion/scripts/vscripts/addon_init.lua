@@ -77,6 +77,11 @@ if IsServer() then
         DoEntFire("neutralcamp_*", "Enable", "", 0.01, nil, nil)
     end
 
+    -- whether the item has a resonance KV declaration
+    function CDOTA_Item:IsResonanceItem()
+        return self:GetAbilityKeyValues()["ResonanceItem"] == 1
+    end
+
 else
 
     --== Custom Client functions

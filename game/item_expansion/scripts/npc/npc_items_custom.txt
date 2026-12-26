@@ -49,15 +49,16 @@
 		"ItemQuality"				"common"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilitySharedCooldown"     "magem"
+		"ResonanceItem"				"1"
 
 		"ItemCost"            		"520"
-
-		"AbilityCooldown"			"10"
 
 		"AbilityValues"
 		{
 			"magem_damage"		"60"
 			"magem_duration"	"10"
+			"magem_cooldown"	"10"
+			"building_damage"	"50" // %
 		}
 	}
 	
@@ -67,7 +68,7 @@
     	"AbilityTextureName"		"item_recipe_recurve_bow"
 		"Model"						"models/props_gameplay/recipe.vmdl"
     	"ItemRecipe"          		"1" //destroyed after combine
-   	 	//"ItemCost"            		"800" //if its 0, it will combine without needing a recipe.
+   	 	"ItemCost"            		"300" //if its 0, it will combine without needing a recipe.
     	"ItemResult"          		"item_recurve_bow" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
@@ -82,8 +83,7 @@
 		"AbilityTextureName"        "recurve_bow"
 		"ItemQuality"				"artifact"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilityCooldown"			"4"
-		"AbilitySharedCooldown"     "magem"
+		"ResonanceItem"				"1"
 
 		"AbilityValues"
 		{
@@ -91,8 +91,6 @@
 			"str"					"12"
 			"attack_range"			"150"
 			"attack_range_melee"	"50"
-			//"item_potency"			"500" // potency as a stat doesn't work yet
-			//"bonus_duration"		"3"
 			"magem_damage" {
 				"value"	"100"
 				"CalculateSpellDamageTooltip"	"1"
@@ -101,8 +99,9 @@
 				"value" "0.75"
 				"CalculateSpellDamageTooltip"	"0"
 			}
+			"magem_cooldown"		"4"
 			"knockback_chance" {
-				"value"	"25"
+				"value"	"50"
 				"apply_effectiveness" "1"
 			}
 			"knockback_distance"	"70"
@@ -186,14 +185,13 @@
 		"AbilityTextureName"        "ruby"
 		"ItemQuality"				"common"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilitySharedCooldown"     "magem"
-
-		"AbilityCooldown"			"8"
+		"ResonanceItem"    		 	"1"
 
 		"AbilityValues"
 		{
 			"str"					"7"
 			"magem_damage"			"60"
+			"magem_cooldown"		"8"
 		}
 	}
 
@@ -218,13 +216,13 @@
 		"AbilityTextureName"        "corrupted_jewel"
 		"ItemQuality"				"artifact"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilityCooldown"			"8"
-		"AbilitySharedCooldown"     "magem"
+		"ResonanceItem"    		 	"1"
 
 		"AbilityValues"
 		{
 			"int"					"7"
 			"magem_damage"			"60"
+			"magem_cooldown"		"8"
 		}
 	}
 
@@ -250,14 +248,13 @@
 		"AbilityTextureName"        "deft_jade"
 		"ItemQuality"				"common"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilitySharedCooldown"     "magem"
-
-		"AbilityCooldown"			"8.0"
+		"ResonanceItem"    		 	"1"
 
 		"AbilityValues"
 		{
 			"agi"					"7"
 			"magem_damage"			"60"
+			"magem_cooldown"		"8"
 		}
 	}
 
@@ -355,9 +352,7 @@
 		"AbilityTextureName"        "plight_bringer"
 		"ItemQuality"				"artifact"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilitySharedCooldown"     "magem"
-
-		"AbilityCooldown"		"5"
+		"ResonanceItem"				"1"
 
 		"AbilityValues" 
 		{
@@ -370,6 +365,7 @@
 				"value" 			"2.0"
 				"CalculateSpellDamageTooltip"	"1"
 			}
+			"magem_cooldown"		"4"
 			"debuff_duration" 		"4"
 			"manacost"				"40"
 		}
@@ -778,6 +774,7 @@
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
         "AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+        "SpellDispellableType"      "SPELL_DISPELLABLE_YES"
 
 		"AbilityCooldown"		"30"
 		"AbilityManaCost"		"100"
@@ -1697,8 +1694,7 @@
 		"ItemQuality"				"rare"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
-
-		"AbilityCooldown"		"6"
+		"ResonanceItem"				"1"
 
 		"AbilityValues"
 		{
@@ -1706,6 +1702,7 @@
 			"int"				"10"
 			"mana"				"300"
 			"magem_damage"		"150"
+			"magem_cooldown"	"6"
 			"chance"			"30"
 			"crit_damage"		"180"
 			"spell_damage"		"140"
@@ -1820,9 +1817,7 @@
 		"AbilityTextureName"        "warden_eye"
 		"ItemQuality"				"rare"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"AbilitySharedCooldown"     "magem"
-
-		"AbilityCooldown"			"8"
+		"ResonanceItem"				"1"	
 
 		"AbilityValues"
 		{
@@ -1831,6 +1826,7 @@
 			"armour"				"15"
 			"magem_damage"			"80"
 			"magem_bonus_damage"	"5" // perc
+			"magem_cooldown"		"8" // perc
 			"shield"				"15" // perc
 			"movespeed"				"20"
 			"slow_res"				"50"
@@ -2352,14 +2348,14 @@
 		"AbilityTextureName"        "mimic_star"
 		"ItemQuality"				"artifact"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		
-		"AbilityCooldown"			"4"
+		"ResonanceItem"				"1"
 
 		"AbilityValues"
 		{
 			"damage"				"65"
 			"agi"					"10"
-			"magem_damage"			"120" // proc damage (magem)
+			"magem_damage"			"120"
+			"magem_cooldown"		"6"
 			"chance" {
 				"value"	"40"
 				"apply_effectiveness"	"1"

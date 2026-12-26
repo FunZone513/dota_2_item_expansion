@@ -5,6 +5,12 @@ LinkLuaModifier("modifier_item_recurve_bow_push", "items/item_recurve_bow", LUA_
 LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_recurve_bow:GetIntrinsicModifierName() return "modifier_item_recurve_bow" end
 
+function item_recurve_bow:GetMagemDamage()
+    local base = self:GetSpecialValueFor("magem_damage")
+    local bonus = self:GetSpecialValueFor("magem_bonus_damage")
+    return base + (self:GetCaster():GetAverageTrueAttackDamage(nil) * bonus)
+end
+
 --====================================================================================================================
 
 modifier_item_recurve_bow = class({})
@@ -18,33 +24,7 @@ function modifier_item_recurve_bow:OnCreated()
     self.str = ability:GetSpecialValueFor("str")
     self.range = ability:GetSpecialValueFor("attack_range")
     self.melee = ability:GetSpecialValueFor("attack_range_melee")
-    
-    if IsServer() then
-        self.magem = self:GetParent():AddNewModifier(
-            self:GetParent(), 
-            ability, 
-            "modifier_item_magem_onhit", 
-            {}
-        )
-
-        self.magem.GetMagemDamage = function(self) 
-            local base = ability:GetSpecialValueFor("magem_damage")
-            local bonus = ability:GetSpecialValueFor("magem_bonus_damage")
-            return base + (self:GetParent():GetAverageTrueAttackDamage(nil) * bonus)
-        end
-
-        --* potency doesn't work yet
-        --[[ self.magem.ProcMagemOnhitEffect = function(self, keys)
-            self:GetParent():AddNewModifier(
-                self:GetParent(), 
-                ability, 
-                "modifier_item_recurve_bow_bonus", 
-                {duration = ability:GetSpecialValueFor("bonus_duration")}
-            )
-        end ]]
-    end
 end
-function modifier_item_recurve_bow:OnDestroy() if IsServer() then self.magem:UpdateSource( self:GetAbility() ) end end
 
 function modifier_item_recurve_bow:DeclareFunctions() 
     return {

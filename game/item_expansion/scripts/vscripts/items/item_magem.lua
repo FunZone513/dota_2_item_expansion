@@ -5,99 +5,120 @@ function item_magem:GetIntrinsicModifierName() return "modifier_item_magem_onhit
 --====================================================================================================================
 
 --* Magem (Resonance) items all have the same type of functionality, so they all use this modifier as the basis of the proc attack
---* That means this modifier is like a mini lib for resonance procs
+--* That means this modifier is like a mini lib for resonance procs. 
+--* The handler for this modifier is in 'internal/modifiers'.
 --! Magem items use the item's secondary charges for the onhit processing, so secondary charges can't be used elsewhere
 
 --* Functions to overwrite
 
--- How much damage the magem proc does
---? buff:GetMagemDamage() -> float [S/C]
+-- How much damage the magem proc does (optional)
+--? ability:GetMagemDamage() -> float [S]
 
--- Process any bonus effect to happen when the attack lands (eg; giving a modifier on proc)
---? buff:ProcMagemOnhitEffect( event ) -> nil [S]
+-- How long the magem proc lasts for (optional)
+--? ability:GetMagemDuration() -> float [S]
 
--- Handles the cooldown of the magem passive, defaults to the normal item cooldown.
---? buff:HandleCooldown( mod ) -> nil [S]
+-- what the cooldown of the magem proc is (optional)
+--? ability:GetMagemCooldown() -> float [S]
+
+-- Process any bonus effect to happen when the attack lands (eg; giving a modifier on proc) (optional)
+--? ability:ProcMagemOnhitEffect( event ) -> nil [S]
 
 
 --* Assumed KVs
 
--- How much damage the proc will do, if the GetMagemDamage() function is overwritten then this isn't required
+-- defined as a regular ability KV, defines whether the handler will consider it as a resonance item
+--> "ResonanceItem" "1"
+
+-- AbilitySpecial; How much damage the proc will do, overwritten by the GetMagemDamage() function
+-- default: 60 (optional)
 --> "magem_damage"
 
--- How long the magem proc will be available for after cast, defaults to 10 seconds if unset
+-- AbilitySpecial; How long the magem proc will be available for after cast
+-- default: 10 seconds (optional)
 --> "magem_duration"
+
+-- AbilitySpecial; cooldown between the procs being applied
+-- default: 10 seconds (optional)
+--> "magem_cooldown"
+
+--====================================================================================================================
 
 modifier_item_magem_onhit = class({})
 function modifier_item_magem_onhit:IsHidden() return not self:IsMagemActive() end
 function modifier_item_magem_onhit:IsPurgable() return false end
 function modifier_item_magem_onhit:IsPermanent() return true end
 function modifier_item_magem_onhit:DestroyOnExpire() return false end
-function modifier_item_magem_onhit:GetTexture() return "item_magem" end
-function modifier_item_magem_onhit:OnRemoved() if IsServer() then self:UpdateSource(self:GetAbility()) end end
-
-function modifier_item_magem_onhit:GetMagemDamage() return self:GetAbility():GetSpecialValueFor("magem_damage") end
-function modifier_item_magem_onhit:ProcMagemOnhitEffect( keys ) end
-function modifier_item_magem_onhit:HandleCooldown() self:GetAbility():UseResources(false, false, false, true) end
+function modifier_item_magem_onhit:GetTexture() return self:GetAbility():GetName() end
+function modifier_item_magem_onhit:GetPriority() return MODIFIER_PRIORITY_HIGH end
 
 function modifier_item_magem_onhit:IsMagemActive() return self:GetAbility():GetSecondaryCharges() == 1 end
-function modifier_item_magem_onhit:UpdateSource( old_source )
-    
-    -- commented out items don't use this modifier even if they're resonance items
-    local magem_items = {
-        item_magem = true,
-        item_ruby = true,
-        item_corrupted_jewel = true,
-        item_deft_jade = true,
-        item_warden_eye = true,
-        --item_wrath_ruin = true,
-        item_plight_bringer = true,
-        --item_magical_effuser = true,
-        item_recurve_bow = true,
-        --item_hazer = true,
-        item_mimic_star = true,
-    }
 
-    -- 0-5 are normal inventory slots, we don't care about backpack, neutral, or stash items
-    for i=0, 5, 1 do
-        local item = self:GetParent():GetItemInSlot(i)
-        if item ~= nil then
-            if magem_items[ item:GetAbilityName() ] and not slot == old_source then
-                Timers:CreateTimer(function(self) 
-                    self:GetParent():AddNewModifier(
-                        self:GetParent(), 
-                        self:GetAbility(),
-                        "modifier_item_magem_onhit", 
-                        {}
-                    )
-                end)
-                break
-            end
+function modifier_item_magem_onhit:OnCreated()
+    LinkLuaModifier("modifier_item_magem_onhit_cooldown", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
+    if not IsServer() then return end
+
+    -- on hit bonus effect
+    self.__DoProc = function(self, keys) 
+        if self:GetAbility().ProcMagemOnhitEffect then 
+            self:GetAbility():ProcMagemOnhitEffect(keys)
         end
     end
+    
+    -- proc damage
+    self.__ProcDamage = function(self)
+        local damage = 60
+        if self:GetAbility().GetMagemDamage then 
+            damage = self:GetAbility():GetMagemDamage() 
+        elseif self:GetAbility():GetSpecialValueFor("magem_damage") ~= 0 then
+            damage = self:GetAbility():GetSpecialValueFor("magem_damage") 
+        end
+        return damage
+    end
+    
+    -- proc duration
+    self.__ProcDuration = function(self)
+        local duration = 10
+        if self:GetAbility().GetProcDuration then 
+            duration = self:GetAbility():GetProcDuration() 
+        elseif self:GetAbility():GetSpecialValueFor("magem_duration") ~= 0 then
+            duration = self:GetAbility():GetSpecialValueFor("magem_duration") 
+        end
+        return duration
+    end
 
-    self:Destroy()
+    -- proc cooldown
+    self.__ProcCooldown = function(self)
+        local cooldown = 10
+        if self:GetAbility().GetProcCooldown then 
+            cooldown = self:GetAbility():GetProcCooldown() 
+        elseif self:GetAbility():GetSpecialValueFor("magem_cooldown") ~= 0 then
+            cooldown = self:GetAbility():GetSpecialValueFor("magem_cooldown") 
+        end
+        return cooldown
+    end
 end
 
 function modifier_item_magem_onhit:OnIntervalThink()
-    self.duration = self.duration - 0.1
-    self:UpdateTooltipDamage()
-
     if self.duration <= 0 then
         self:GetAbility():SetSecondaryCharges(0)
         self:SetDuration(-1, true)
         self:StartIntervalThink(-1)
     end
+
+    self.duration = self.duration - 0.1
+    self:UpdateTooltipDamage()
 end
 
-function modifier_item_magem_onhit:AddCustomTransmitterData() return {dmg = self:GetMagemDamage()} end
+function modifier_item_magem_onhit:OnRemoved() self:SetDuration(-1, true) end
+
+function modifier_item_magem_onhit:AddCustomTransmitterData() return {dmg = self:__ProcDamage()} end
 function modifier_item_magem_onhit:HandleCustomTransmitterData(data) self.proc_damage = data.dmg end
 
 function modifier_item_magem_onhit:DeclareFunctions() 
     return {
-        MODIFIER_PROPERTY_TOOLTIP,
+        MODIFIER_EVENT_ON_ABILITY_FULLY_CAST,
         MODIFIER_EVENT_ON_ATTACK_LANDED,
-        MODIFIER_EVENT_ON_ABILITY_FULLY_CAST
+        MODIFIER_PROPERTY_TOOLTIP,
     }
 end
 
@@ -105,12 +126,19 @@ function modifier_item_magem_onhit:OnAbilityFullyCast(keys)
     if not IsServer() then return end
     if keys.unit ~= self:GetParent() then return end
     if keys.ability:IsItem() or keys.ability:IsToggle() then return end
-    if self:IsMagemActive() or not self:GetAbility():IsCooldownReady() then return end
+    if self:GetParent():HasModifier("modifier_item_magem_onhit_cooldown") then return end
 
-    self:GetAbility():SetSecondaryCharges(1) -- proc is primed
+    -- cooldown modifier
+    self:GetParent():AddNewModifier(
+        self:GetParent(), 
+        self:GetAbility(), 
+        "modifier_item_magem_onhit_cooldown", 
+        {duration = self:__ProcCooldown()}
+    )
 
-    self.duration = self:GetAbility():GetSpecialValueFor("magem_duration")
-    if not self.duration or self.duration <= 0 then self.duration = 10 end
+    -- set proc visibility
+    self:GetAbility():SetSecondaryCharges(1)
+    self.duration = self:__ProcDuration()
     self:StartIntervalThink(0.1)
     self:SetDuration(self.duration + 0.1, true)
 end
@@ -120,12 +148,15 @@ function modifier_item_magem_onhit:OnAttackLanded(keys)
     if keys.attacker ~= self:GetParent() then return end
     if keys.target:GetTeamNumber() == keys.attacker:GetTeamNumber() then return end
     if not self:IsMagemActive() then return end
-    
-    self:ProcMagemOnhitEffect( keys )
 
-    local damage = self:GetMagemDamage()
+    -- apply the extra onhit effects
+    self:__DoProc(keys)
+
+    -- adjust damage for buildings
+    local damage = self:__ProcDamage()
     if keys.target:IsBuilding() then damage = damage * 0.5 end        
 
+    -- apply damage and visuals
     local damage_done = ApplyDamage({
         victim = keys.target,
         attacker = self:GetParent(),
@@ -133,19 +164,12 @@ function modifier_item_magem_onhit:OnAttackLanded(keys)
         damage_type = DAMAGE_TYPE_MAGICAL,
         ability = self:GetAbility()
     })
-
-    SendOverheadEventMessage(
-        nil,
-        OVERHEAD_ALERT_BONUS_SPELL_DAMAGE, 
-        keys.target, 
-        damage_done,
-        nil
-    )
+    SendOverheadEventMessage(nil, OVERHEAD_ALERT_BONUS_SPELL_DAMAGE, keys.target, damage_done, nil)
     EmitSoundOn("DOTA_Item.Nullifier.Slow", keys.target)
 
+    -- remove duration tracker and update
     self.duration = 0
     self:OnIntervalThink()
-    self:HandleCooldown()
 end
 
 function modifier_item_magem_onhit:UpdateTooltipDamage()
@@ -154,3 +178,12 @@ function modifier_item_magem_onhit:UpdateTooltipDamage()
 end
 
 function modifier_item_magem_onhit:OnTooltip() return self.proc_damage end
+
+--====================================================================================================================
+
+modifier_item_magem_onhit_cooldown = class({})
+function modifier_item_magem_onhit_cooldown:IsHidden() return false end
+function modifier_item_magem_onhit_cooldown:IsDebuff() return true end
+function modifier_item_magem_onhit_cooldown:IsPurgable() return false end
+function modifier_item_magem_onhit_cooldown:GetTexture() return "item_magem" end
+function modifier_item_magem_onhit_cooldown:GetPriority() return MODIFIER_PRIORITY_HIGH end

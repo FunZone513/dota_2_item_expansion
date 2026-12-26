@@ -224,9 +224,9 @@
         "item"      "item_consecrated_wraps"
         "item"      "item_empyrean_gauntlet"
 
-        "item"      "item_unyielding_skull"
-        "item"      "item_thaumic_hood"
         "item"      "item_vindictive_serape"
+        "item"      "item_thaumic_hood"
+        "item"      "item_unyielding_skull"
         "item"      "item_soul_booster"    
 
         "item"      "item_aeon_disk"

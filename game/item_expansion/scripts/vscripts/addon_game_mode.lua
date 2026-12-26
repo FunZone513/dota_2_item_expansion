@@ -229,15 +229,57 @@ function ItemExpansion:InitGameMode()
 
 	-- hopefully stop the bots from tping to base on repeat?
 	--gamemode:SetExecuteOrderFilter( ItemExpansion.OrderFilter, self)
+
+	LinkLuaModifier("modifier_resonance_handler", "internal/modifiers", LUA_MODIFIER_MOTION_NONE)
+	ListenToGameEvent("npc_spawned", function(event)
+		local unit = event.entindex and EntIndexToHScript(event.entindex)
+		if not unit then return end
+
+		if not unit:HasModifier("modifier_resonance_handler") then
+            unit:AddNewModifier(unit, nil, "modifier_resonance_handler", {}) 
+        end
+	end,nil)
+
+	ListenToGameEvent("dota_hero_inventory_item_change", function(event)
+		local playerid = event.player_id -- int
+		local hero = event.hero_entindex and EntIndexToHScript(event.hero_entindex) -- handle
+		local item = event.item_entindex and EntIndexToHScript(event.item_entindex) -- handle
+		local item_id = event.item_ability_id -- int
+		local removed = event.removed -- bool
+		local dropped = event.dropped -- bool
+		local sold = event.sold -- bool
+		local sellback = event.in_sellback_windown -- bool --*(maybe be a typo for window)
+
+		-- sanity check
+		if not (hero ~= nil and item ~= nil) then return end
+		if hero:GetPlayerOwnerID() ~= playerid then return end
+		--if item:GetPurchaser() ~= hero then return end --* may break for lone druid
+
+		-- only for heroes with resonance tracking (should be all real heroes prayge)
+		local resonance = hero:FindModifierByName("modifier_resonance_handler")
+		if not resonance then return end
+
+		-- only considering resonance items
+		if not item:IsResonanceItem() then return end
+
+		-- if the item is not in the inventory anymore
+		if removed or dropped or sold then
+			resonance:RemoveSource(item)
+			return
+		end
+
+		-- if we got to here then presumably the item was just added to the inventory
+		resonance:AddSource(item)
+
+	end, nil)
 end
 
 function ItemExpansion:DamageFilter(event)
 	local attacker = event.entindex_attacker_const and EntIndexToHScript(event.entindex_attacker_const)
+	local target = event.entindex_victim_const and EntIndexToHScript(event.entindex_victim_const)
 	
 	-- vis gullion spell crit
 	if attacker:HasModifier("modifier_item_vis_gullion") then
-		
-		if attacker:IsIllusion() then return true end -- no illusions >:(
 		
 		-- check if they have the item for sanity
 		local item = attacker:FindItemInInventory("item_vis_gullion")
@@ -247,18 +289,22 @@ function ItemExpansion:DamageFilter(event)
 		local ability = event.entindex_inflictor_const and EntIndexToHScript(event.entindex_inflictor_const)
 		if not ability then return true end
 
-		-- filter out item damage
+		-- general filters
+		if attacker:IsIllusion() then return true end
 		if ability:IsItem() then return true end
+		if target:IsBuilding() then return true end
 
-		-- should at least be an increase (also filters out nil values)
+		-- should at least be an increase
 		local amp = item:GetSpecialValueFor("spell_damage")/100
-		if amp < 1 then return true end
+		if amp < 1 or event.damage == 0 then return true end
 
-		--TODO: add the crit chance to the item
+		-- try to actually crit the damage
 		local chance = item:GetSpecialValueFor("chance")
 		if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GAME_2, attacker) then
-			print("increased", event.damage, event.damage * amp)
-			event.damage = event.damage * amp
+			--print("increased", event.damage, event.damage * amp)
+			event.damage = event.damage*amp
+			EmitSoundOn( "Hero_Juggernaut.BladeDance", target )
+			SendOverheadEventMessage(nil, OVERHEAD_ALERT_DEADLY_BLOW, target, event.damage, nil)
 		end
 	end
 
