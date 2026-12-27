@@ -237,36 +237,68 @@ function ItemExpansion:InitGameMode()
 		local unit = event.entindex and EntIndexToHScript(event.entindex)
 		if not unit then return end
 
-		if not unit:HasModifier("modifier_resonance_handler") then
+		if unit:IsRealHero() and not unit:HasModifier("modifier_resonance_handler") then
             unit:AddNewModifier(unit, nil, "modifier_resonance_handler", {}) 
         end
-	end,nil)
+	end, nil)
 
+	-- item removed from inventory
 	ListenToGameEvent("dota_hero_inventory_item_change", function(event)
 		local playerid = event.player_id -- int
 		local hero = event.hero_entindex and EntIndexToHScript(event.hero_entindex) -- handle
 		local item = event.item_entindex and EntIndexToHScript(event.item_entindex) -- handle
 
 		-- sanity check
-		if not (hero ~= nil and item ~= nil) then return end
+		if not hero or not item then return end
 		if hero:GetPlayerOwnerID() ~= playerid then return end
+		if item:GetCaster() == nil then return end
 		--if item:GetPurchaser() ~= hero then return end --* may break for lone druid
 
 		-- only for heroes with resonance tracking (should be all real heroes prayge)
-		local resonance = hero:FindModifierByName("modifier_resonance_handler")
+		local resonance = item:GetCaster():FindModifierByName("modifier_resonance_handler")
 		if not resonance then return end
 
 		-- only considering resonance items
 		if not item:IsResonanceItem() then return end
 
 		-- if the item is not in the inventory anymore
-		if event.removed or event.dropped or event.sold then
-			resonance:RemoveSource(item)
-			return
-		end
+		if event.removed or event.dropped or event.sold then return resonance:RemoveSource(item) end
+
+		-- check the item is being put into the actual inventory
+		local slot = item:GetItemSlot()
+		if item:GetItemSlot() == -1 or item:GetItemSlot() > DOTA_ITEM_SLOT_6 then return end
 
 		-- if we got to here then presumably the item was just added to the inventory
-		resonance:AddSource(item)
+		Timers:CreateTimer(function() resonance:AddSource(item) end)
+
+	end, nil)
+
+	ListenToGameEvent("dota_courier_transfer_item", function(event)
+		local item = event.item_entindex and EntIndexToHScript(event.item_entindex)
+		if not item then return end
+
+		local hero = event.hero_entindex and EntIndexToHScript(event.hero_entindex)
+		if not hero then return end
+		
+		local resonance = hero:FindModifierByName("modifier_resonance_handler")
+		if not resonance then return end
+
+		if not item:IsResonanceItem() then return end
+		if item:GetItemSlot() == -1 or item:GetItemSlot() > DOTA_ITEM_SLOT_6 then return end		
+
+		Timers:CreateTimer(function() resonance:AddSource(item) end)
+
+	end, nil)
+
+	ListenToGameEvent("dota_item_combined", function(event)
+		local kv = GetAbilityKeyValuesByName(event.itemname)
+		if kv["ResonanceItem"] ~= 1 then return end
+
+		local hero = PlayerResource:GetPlayer(event.PlayerID):GetAssignedHero()
+		local resonance = hero:FindModifierByName("modifier_resonance_handler")
+		if not resonance then return end
+
+		Timers:CreateTimer(function() resonance:RefreshSources() end)
 
 	end, nil)
 end

@@ -2,7 +2,6 @@ item_recurve_bow = class({})
 LinkLuaModifier("modifier_item_recurve_bow", "items/item_recurve_bow", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_recurve_bow_bonus", "items/item_recurve_bow", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_recurve_bow_push", "items/item_recurve_bow", LUA_MODIFIER_MOTION_HORIZONTAL)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_recurve_bow:GetIntrinsicModifierName() return "modifier_item_recurve_bow" end
 
 function item_recurve_bow:GetMagemDamage()

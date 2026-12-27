@@ -1,6 +1,5 @@
 item_deft_jade = class({})
 LinkLuaModifier("modifier_item_deft_jade", "items/item_deft_jade", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_deft_jade:GetIntrinsicModifierName() return "modifier_item_deft_jade" end
 
 --====================================================================================================================

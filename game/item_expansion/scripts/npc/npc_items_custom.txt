@@ -932,6 +932,10 @@
 				"value" "150"
 				"apply_effectiveness" "0"
 			}
+			"creep_cap" {
+				"value" "50"
+				"apply_effectiveness" "1"
+			}
 		}
 	}
 

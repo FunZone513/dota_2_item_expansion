@@ -1,7 +1,6 @@
 item_plight_bringer = class({})
 LinkLuaModifier("modifier_item_plight_bringer", "items/item_plight_bringer", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_plight_bringer_debuff", "items/item_plight_bringer", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_plight_bringer:GetIntrinsicModifierName() return "modifier_item_plight_bringer" end
 
 function item_plight_bringer:GetMagemDamage()

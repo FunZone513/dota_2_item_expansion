@@ -1,6 +1,6 @@
 item_magem = class({})
 LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
-function item_magem:GetIntrinsicModifierName() return "modifier_item_magem_onhit" end
+--function item_magem:GetIntrinsicModifierName() return "modifier_item_magem_onhit" end
 
 --====================================================================================================================
 
@@ -56,6 +56,8 @@ function modifier_item_magem_onhit:IsMagemActive() return self:GetAbility():GetS
 function modifier_item_magem_onhit:OnCreated()
     LinkLuaModifier("modifier_item_magem_onhit_cooldown", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
     if not IsServer() then return end
+    if not self:GetAbility() then return self:Destroy() end
+    self:GetAbility():SetSecondaryCharges(0)
 
     -- on hit bonus effect
     self.__DoProc = function(self, keys) 
@@ -99,7 +101,12 @@ function modifier_item_magem_onhit:OnCreated()
 end
 
 function modifier_item_magem_onhit:OnIntervalThink()
+    --[[ if self:GetAbility():GetItemState() == 0 then
+        self:GetParent():FindModifierByName("modifier_resonance_handler"):CheckSources()
+    end ]]
+    
     if self.duration <= 0 then
+        self.duration = 0
         self:GetAbility():SetSecondaryCharges(0)
         self:SetDuration(-1, true)
         self:StartIntervalThink(-1)
@@ -109,7 +116,11 @@ function modifier_item_magem_onhit:OnIntervalThink()
     self:UpdateTooltipDamage()
 end
 
-function modifier_item_magem_onhit:OnRemoved() self:SetDuration(-1, true) end
+function modifier_item_magem_onhit:OnRemoved() 
+    if not IsServer() then return end
+    if self:GetAbility() then self:GetAbility():SetSecondaryCharges(0) end
+    self:SetDuration(-1, true)
+end
 
 function modifier_item_magem_onhit:AddCustomTransmitterData() return {dmg = self:__ProcDamage()} end
 function modifier_item_magem_onhit:HandleCustomTransmitterData(data) self.proc_damage = data.dmg end
@@ -127,6 +138,7 @@ function modifier_item_magem_onhit:OnAbilityFullyCast(keys)
     if keys.unit ~= self:GetParent() then return end
     if keys.ability:IsItem() or keys.ability:IsToggle() then return end
     if self:GetParent():HasModifier("modifier_item_magem_onhit_cooldown") then return end
+    if self:GetAbility():GetItemState() == 0 then return end
 
     -- cooldown modifier
     self:GetParent():AddNewModifier(

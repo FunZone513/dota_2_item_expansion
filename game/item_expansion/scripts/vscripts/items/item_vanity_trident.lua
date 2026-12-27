@@ -37,6 +37,10 @@ function modifier_item_vanity_trident:GetModifierProcAttack_BonusDamage_Pure(key
     local bonus = self:GetAbility():GetSpecialValueFor("bonus_damage") * math.floor(difference / self.threshold)
     if difference <= 0 or bonus <= 0 then return 0 end
 
+    if not keys.target:IsConsideredHero() then 
+        bonus = math.min(bonus, self:GetAbility():GetSpecialValueFor("creep_cap"))
+    end
+
     SendOverheadEventMessage(nil, OVERHEAD_ALERT_BONUS_PURE_DAMAGE, keys.target, bonus, nil)
     return bonus
 end

@@ -1,6 +1,5 @@
 item_corrupted_jewel = class({})
 LinkLuaModifier("modifier_item_corrupted_jewel", "items/item_corrupted_jewel", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_corrupted_jewel:GetIntrinsicModifierName() return "modifier_item_corrupted_jewel" end
 
 --====================================================================================================================

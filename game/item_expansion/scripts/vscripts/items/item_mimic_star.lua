@@ -1,7 +1,6 @@
 item_mimic_star = class({})
 LinkLuaModifier("modifier_item_mimic_star", "items/item_mimic_star", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_generic_potency", "internal/modifiers", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_mimic_star:GetIntrinsicModifierName() return "modifier_item_mimic_star" end
 
 function item_mimic_star:ProcMagemOnhitEffect(keys) self:ProcMimic(keys.target) end

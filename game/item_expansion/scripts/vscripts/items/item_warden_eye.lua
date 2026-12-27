@@ -1,7 +1,6 @@
 item_warden_eye = class({})
 LinkLuaModifier("modifier_item_warden_eye", "items/item_warden_eye", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_warden_eye_shield", "items/item_warden_eye", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_warden_eye:GetIntrinsicModifierName() return "modifier_item_warden_eye" end
 
 function item_warden_eye:GetMagemDamage()

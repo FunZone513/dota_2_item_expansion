@@ -2,7 +2,6 @@ item_hazer = class({})
 LinkLuaModifier("modifier_item_hazer", "items/item_hazer", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_hazer_debuff", "items/item_hazer", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_hazer_cloud", "items/item_hazer", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_hazer:GetIntrinsicModifierName() return "modifier_item_hazer" end
 
 function item_hazer:GetAOERadius() return self:GetSpecialValueFor("radius") end

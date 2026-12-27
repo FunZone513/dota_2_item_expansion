@@ -1,6 +1,5 @@
 item_ruby = class({})
 LinkLuaModifier("modifier_item_ruby", "items/item_ruby", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_ruby:GetIntrinsicModifierName() return "modifier_item_ruby" end
 
 --====================================================================================================================

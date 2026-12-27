@@ -126,7 +126,6 @@ function modifier_item_thunderfist_onhit:IsPermanent() return true end
 function modifier_item_thunderfist_onhit:OnCreated()
     if not IsServer() then return end
     self.bash_cooldown = self:GetAbility():GetSpecialValueFor("bash_cooldown")
-    print(self.bash_cooldown)
     self.on_cooldown = false
 end
 
