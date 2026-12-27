@@ -90,13 +90,14 @@
 			"agi"					"50"
 			"str"					"12"
 			"attack_range"			"150"
+			"proc_range"			"300"
 			"attack_range_melee"	"50"
 			"magem_damage" {
 				"value"	"100"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"magem_bonus_damage" {
-				"value" "0.75"
+				"value" "0.7"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"magem_cooldown"		"4"
@@ -105,7 +106,7 @@
 				"apply_effectiveness" "1"
 			}
 			"knockback_distance"	"70"
-			"knockback_range"		"550"
+			"knockback_range"		"500"
 			"knockback_speed"		"450"
 		}
 	}
@@ -797,7 +798,7 @@
 			"cast_range"		"200"
 			"duration"			"5"
 			"proj_ms"			"1200"
-			"regen_mult"		"2"
+			"regen_mult"		"1.5"
 			"radius" {
 				"value"	"500"
 				"affected_by_aoe_increase"	"0"

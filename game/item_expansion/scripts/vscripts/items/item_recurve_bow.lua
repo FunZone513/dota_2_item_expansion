@@ -24,6 +24,7 @@ function modifier_item_recurve_bow:OnCreated()
     self.str = ability:GetSpecialValueFor("str")
     self.range = ability:GetSpecialValueFor("attack_range")
     self.melee = ability:GetSpecialValueFor("attack_range_melee")
+    self.proc_range = ability:GetSpecialValueFor("proc_range")
 end
 
 function modifier_item_recurve_bow:DeclareFunctions() 
@@ -38,7 +39,11 @@ end
 function modifier_item_recurve_bow:GetModifierBonusStats_Agility() return self.agi end
 function modifier_item_recurve_bow:GetModifierBonusStats_Strength() return self.str end
 function modifier_item_recurve_bow:GetModifierAttackRangeBonusUnique() 
-    if self:GetParent():IsRangedAttacker() then return self.range else return self.melee end
+    if self:GetParent():IsRangedAttacker() then 
+        if self:GetAbility():GetSecondaryCharges() == 1 then -- magem proc is active, check the magem item file
+            return self.range + self.proc_range
+        else return self.range end
+    else return self.melee end
 end
 
 function modifier_item_recurve_bow:OnAttackLanded( keys )

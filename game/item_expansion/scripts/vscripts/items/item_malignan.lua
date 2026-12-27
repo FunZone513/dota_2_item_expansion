@@ -107,7 +107,7 @@ function modifier_item_malignan:OnAttackLanded(keys)
             check:Destroy()
         end
         
-        mod:AddToBleed( bleed )
+        if mod then mod:AddToBleed( bleed ) end
     end
 end
 
