@@ -793,7 +793,7 @@
 		"AbilityValues"	
 		{
 			"health_regen"		"3"
-			"mana_regen"		"4"
+			"mana_regen"		"3"
 			"mana"				"300"
 			"cast_range"		"200"
 			"duration"			"5"
