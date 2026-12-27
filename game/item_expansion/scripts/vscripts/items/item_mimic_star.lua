@@ -7,7 +7,8 @@ function item_mimic_star:GetIntrinsicModifierName() return "modifier_item_mimic_
 function item_mimic_star:ProcMagemOnhitEffect(keys) self:ProcMimic(keys.target) end
 function item_mimic_star:ProcMimic(target)
     local caster = self:GetCaster()
-    --if caster:IsIllusion() then return end
+    if caster:IsIllusion() then return end
+    if not target or target:IsNull() or not target:IsAlive() then return end
 
     Timers:CreateTimer(self:GetSpecialValueFor("proc_delay"), function()
         local potency = caster:AddNewModifier(caster, self, "modifier_generic_potency", {})

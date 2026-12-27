@@ -363,11 +363,20 @@
 			}
 			"magem_bonus_damage"	{
 				"value" 			"2.0"
-				"CalculateSpellDamageTooltip"	"1"
+				"CalculateSpellDamageTooltip"	"0"
 			}
 			"magem_cooldown"		"4"
 			"debuff_duration" 		"4"
-			"manacost"				"40"
+			"manacost"				"30"
+			"mana_damage" {
+				"value"	"0.9"
+				"CalculateSpellDamageTooltip" "1"
+			}
+			"radius" {
+				"value"	"350"
+				"affected_by_aoe_increase" "1"
+			}
+			"burst_duration" 		"2"
 		}
 	}
 
@@ -515,13 +524,13 @@
 		"ItemCost"					"240"
 		"ItemDisplayCharges"		"1"
 		"ItemRequiresCharges" 		"1"
+			"ItemInitialCharges"		"2"
 
 		"AbilityValues"
 		{
 			"mana_regen"		"8"
 			"health_regen"		"15"
 			"duration"			"8"
-			"ItemInitialCharges"		"2"
 		}
 	}
 
@@ -893,11 +902,11 @@
     	"AbilityTextureName"		"item_recipe_vanity_trident"
 		"Model"						"models/props_gameplay/recipe.vmdl"
     	"ItemRecipe"          		"1" //destroyed after combine
-   	 	"ItemCost"            		"650" //if its 0, it will combine without needing a recipe.
+   	 	"ItemCost"            		"450" //if its 0, it will combine without needing a recipe.
     	"ItemResult"          		"item_vanity_trident" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-    	    "01" "item_boots_of_elves;item_quarter_staff_c;item_mithril_hammer"
+    	    "01" "item_boots_of_elves;item_quarterstaff;item_mithril_hammer"
     	}
 	}
 
@@ -912,23 +921,16 @@
 		"AbilityValues"
 		{
 			"agi"					"10"
-			"damage"				"30"
-			"proc_chance" {
-				"value" "50"
+			"damage"				"35"
+			"attack_speed"			"20"
+			"bonus_damage" {
+				"value" "5"
 				"apply_effectiveness" "1"
 			}
-			"proc_damage"{
-				"value" "50"
+			"threshold" {
+				"value" "150"
 				"apply_effectiveness" "0"
 			}
-			"proc_damage_stacked"{
-				"value" "80"
-				"apply_effectiveness" "0"
-			}
-			"proc_count"			"4"
-			"proc_decay"			"2"
-			"proc_duration"			"5"
-			"bat"					"20"
 		}
 	}
 
@@ -1678,11 +1680,11 @@
     	"AbilityTextureName"		"item_recipe_vis_gullion"
 		"Model"						"models/props_gameplay/recipe.vmdl"
     	"ItemRecipe"          		"1" //destroyed after combine
-   	 	"ItemCost"            		"600" //if its 0, it will combine without needing a recipe.
+   	 	"ItemCost"            		"450" //if its 0, it will combine without needing a recipe.
     	"ItemResult"          		"item_vis_gullion" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-    	    "01" "item_corrupted_jewel;item_energy_booster;item_lesser_crit"
+    	    "01" "item_blitz_knuckles;item_energy_booster;item_lesser_crit"
     	}
 	}
 
@@ -1693,21 +1695,20 @@
 		"AbilityTextureName"        "vis_gullion"
 		"ItemQuality"				"rare"
 		"AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"SpellDispellableType"		"SPELL_DISPELLABLE_YES"
-		"ResonanceItem"				"1"
+		//"ResonanceItem"				"1"
 
 		"AbilityValues"
 		{
 			"damage"			"40"
-			"int"				"10"
+			"attack_speed"		"40"
 			"mana"				"300"
-			"magem_damage"		"150"
-			"magem_cooldown"	"6"
+			//"magem_damage"		"150"
+			//"magem_cooldown"	"6"
 			"chance"			"30"
 			"crit_damage"		"180"
 			"spell_damage"		"140"
-			"regen_mult"		"5"
-			"duration"			"3"
+			//"regen_mult"		"5"
+			//"duration"			"3"
 		}
 	}
 
@@ -1783,7 +1784,7 @@
 			"aura_regen"			"4.5"
 			"armour"				"8"
 			"wisp_heal"				"50"
-			"heal_amp"				"15"
+			"heal_amp"				"12"
 			"duration"				"6"
 			"internal_cd"			"2.0"
 			"wisp_movespeed"		"1300"
@@ -1945,11 +1946,11 @@
     	"AbilityTextureName"		"item_recipe_wrath_ruin"
 		"Model"						"models/props_gameplay/recipe.vmdl"
     	"ItemRecipe"          		"1" //destroyed after combine
-   	 	"ItemCost"            		"1000" //if its 0, it will combine without needing a recipe.
+   	 	"ItemCost"            		"1200" //if its 0, it will combine without needing a recipe.
     	"ItemResult"          		"item_wrath_ruin" //the result of combining the ItemRequirements
     	"ItemRequirements"
     	{
-			"01" "item_ruby;item_echo_sabre;item_sange"
+			"01" "item_echo_sabre;item_sange"
     	}
 	}
 
@@ -1967,10 +1968,10 @@
 		"AbilityValues"
 		{
 			"damage"			"25"
-			"str"				"38"
+			"str"				"32"
 			"mana_regen"		"2.0"
-			"slow_res"			"30"
-			"restoration"		"12"
+			"slow_res"			"25"
+			"restoration"		"16"
 			"move_slow"			"100"
 			"slow_duration"		"0.8"
 			"echo_speed"		"490"
@@ -2357,10 +2358,10 @@
 			"magem_damage"			"120"
 			"magem_cooldown"		"6"
 			"chance" {
-				"value"	"40"
+				"value"	"25"
 				"apply_effectiveness"	"1"
 			}
-			"attack_potency"		"25"
+			"attack_potency"		"40"
 			"proc_damage"			"120"
 			"proc_delay"			"0.2"
 		}

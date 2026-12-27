@@ -1,17 +1,6 @@
 item_vis_gullion = class({})
 LinkLuaModifier("modifier_item_vis_gullion", "items/item_vis_gullion", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_vis_gullion_debuff", "items/item_vis_gullion", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_item_magem_onhit", "items/item_magem", LUA_MODIFIER_MOTION_NONE)
 function item_vis_gullion:GetIntrinsicModifierName() return "modifier_item_vis_gullion" end
-
-function item_vis_gullion:ProcMagemOnhitEffect(keys)
-    keys.target:AddNewModifier(
-        self:GetCaster(), 
-        self, 
-        "modifier_item_vis_gullion_debuff", 
-        {duration = self:GetSpecialValueFor("duration")}
-    )
-end
 
 --====================================================================================================================
 
@@ -22,18 +11,17 @@ function modifier_item_vis_gullion:IsPermanent() return true end
 function modifier_item_vis_gullion:OnCreated()
     local ability = self:GetAbility()
     self.damage = ability:GetSpecialValueFor("damage")
-    self.int = ability:GetSpecialValueFor("int")
+    self.attack_speed = ability:GetSpecialValueFor("attack_speed")
     self.mana = ability:GetSpecialValueFor("mana")
    
     if not IsServer() then return end
-        self.crits = {}
-    end
+    self.crits = {}
 end
 
 function modifier_item_vis_gullion:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
-        MODIFIER_PROPERTY_STATS_INTELLECT_BONUS,
+        MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
         MODIFIER_PROPERTY_MANA_BONUS,
         MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE, 
         MODIFIER_PROPERTY_PROCATTACK_FEEDBACK,
@@ -41,7 +29,7 @@ function modifier_item_vis_gullion:DeclareFunctions()
 end
 
 function modifier_item_vis_gullion:GetModifierPreAttack_BonusDamage() return self.damage end
-function modifier_item_vis_gullion:GetModifierBonusStats_Intellect() return self.int end
+function modifier_item_vis_gullion:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 function modifier_item_vis_gullion:GetModifierManaBonus() return self.mana end
 
 function modifier_item_vis_gullion:GetModifierPreAttack_CriticalStrike(keys)

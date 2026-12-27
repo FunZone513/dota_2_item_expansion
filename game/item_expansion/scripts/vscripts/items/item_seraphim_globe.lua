@@ -13,6 +13,15 @@ function item_seraphim_globe:CanSendWispTo(unit, source)
     if self.tracker.list[unit:entindex()] ~= nil then return false end
     --if unit == self:GetCaster() then return false end
     
+    -- basically lifesteal auras
+    local disallow = {
+        item_vladmir = true,
+        item_ristuls_devotion = true,
+        skeleton_king_vampiric_spirit = false, --* I think its funny to have support WK with aghs / seraphim
+        spawnlord_aura = true,
+    }
+    if disallow[source:GetAbilityName()] then return false end
+
     return true
 end
 
@@ -23,7 +32,6 @@ function item_seraphim_globe:CreateWisp(target, proj_updater)
         self:DoWispHeal( self:GetCaster() )
         return 
     end
-
     
     local wisp = ProjectileManager:CreateTrackingProjectile({
         Target = target,
@@ -104,7 +112,7 @@ function modifier_item_seraphim_globe:GetAuraSearchFlags() return 0 end
 
 function modifier_item_seraphim_globe:OnCreated()
     local ability = self:GetAbility()
-    self.mana = ability:GetSpecialValueFor("mana")
+    self.health = ability:GetSpecialValueFor("health")
     self.armour = ability:GetSpecialValueFor("armour")
     self.radius = ability:GetSpecialValueFor("radius")
 
@@ -124,12 +132,12 @@ function modifier_item_seraphim_globe:OnDestroy() if IsServer() then if self.mod
 
 function modifier_item_seraphim_globe:DeclareFunctions()
     return {
-        MODIFIER_PROPERTY_MANA_BONUS,
+        MODIFIER_PROPERTY_HEALTH_BONUS,
         MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS
     }
 end
 
-function modifier_item_seraphim_globe:GetModifierManaBonus() return self.mana end
+function modifier_item_seraphim_globe:GetModifierHealthBonus() return self.health end
 function modifier_item_seraphim_globe:GetModifierPhysicalArmorBonus() return self.armour end
 
 --====================================================================================================================

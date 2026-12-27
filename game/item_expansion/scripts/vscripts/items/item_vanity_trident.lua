@@ -7,101 +7,43 @@ function item_vanity_trident:GetIntrinsicModifierName() return "modifier_item_va
 --====================================================================================================================
 
 modifier_item_vanity_trident = class({})
-function modifier_item_vanity_trident:IsHidden() return self:GetStackCount() == 0 end
+function modifier_item_vanity_trident:IsHidden() return true end
 function modifier_item_vanity_trident:IsPermanent() return true end
-function modifier_item_vanity_trident:IsPurgable() return false end
-function modifier_item_vanity_trident:DestroyOnExpire() return false end
 function modifier_item_vanity_trident:GetTexture() return "item_vanity_trident" end
 
 function modifier_item_vanity_trident:OnCreated()
     local ability = self:GetAbility()
     self.agi = ability:GetSpecialValueFor("agi")
     self.damage = ability:GetSpecialValueFor("damage")
-    --self.attack_speed = ability:GetSpecialValueFor("attack_speed")
-    self.proc_count = ability:GetSpecialValueFor("proc_count")
-    self.bat = ability:GetSpecialValueFor("bat")
-
-    if not IsServer() then return end
-    self.procs = {}
-    self.proc_damage_stacked = ability:GetSpecialValueFor("proc_damage_stacked")
-    self.proc_decay = ability:GetSpecialValueFor("proc_decay")
-    self.proc_duration = ability:GetSpecialValueFor("proc_duration")
-end
-
-function modifier_item_vanity_trident:OnIntervalThink()
-    self:SetStackCount(0)
-    self:SetDuration(-1, true)
-    self:StartIntervalThink(-1)
+    self.attack_speed = ability:GetSpecialValueFor("attack_speed")
+    self.threshold = ability:GetSpecialValueFor("threshold")
 end
 
 function modifier_item_vanity_trident:DeclareFunctions()
     return {
         MODIFIER_PROPERTY_STATS_AGILITY_BONUS,
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
-        --MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
-        MODIFIER_EVENT_ON_ATTACK_RECORD,
+        MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
         MODIFIER_PROPERTY_PROCATTACK_BONUS_DAMAGE_PURE,
-        MODIFIER_EVENT_ON_ATTACK_RECORD_DESTROY,
-        MODIFIER_PROPERTY_BASE_ATTACK_TIME_PERCENTAGE 
     }
 end
 
 function modifier_item_vanity_trident:GetModifierBonusStats_Agility() return self.agi end
 function modifier_item_vanity_trident:GetModifierPreAttack_BonusDamage() return self.damage end
---function modifier_item_vanity_trident:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
-
-function modifier_item_vanity_trident:OnAttackRecord(keys)
-    if not IsServer() then return end
-    if keys.attacker ~= self:GetParent() then return end
-    if keys.target:GetClassname() == "dota_item_drop" then return end
-    if keys.target:IsBuilding() then return end
-
-    if self.procs ~= nil then 
-        local chance = self:GetAbility():GetSpecialValueFor("proc_chance")
-        if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GENERIC, keys.attacker) then
-            table.insert(self.procs, keys.record)
-        end
-    end
-end
+function modifier_item_vanity_trident:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 
 function modifier_item_vanity_trident:GetModifierProcAttack_BonusDamage_Pure(keys)
-    if not IsServer() then return end
-    for i,record in ipairs(self.procs) do
-        if keys.record == record then
-            self:SetStackCount(math.min(self:GetStackCount() + 1, self.proc_count))
+    local difference = keys.target:GetMaxHealth() - self:GetParent():GetMaxHealth()
+    local bonus = self:GetAbility():GetSpecialValueFor("bonus_damage") * math.floor(difference / self.threshold)
+    if difference <= 0 or bonus <= 0 then return 0 end
 
-            local damage = self:GetAbility():GetSpecialValueFor("proc_damage")
-            local duration = self.proc_decay
-
-            if self:GetStackCount() >= self.proc_count then
-                damage = self:GetAbility():GetSpecialValueFor("proc_damage_stacked")
-                duration = self.proc_duration
-            end 
-            
-            self:SetDuration(duration + 0.1, true)
-            self:StartIntervalThink(duration)
-            SendOverheadEventMessage(nil, OVERHEAD_ALERT_DAMAGE, keys.target, damage, nil)
-            return damage
-        end
-    end
+    SendOverheadEventMessage(nil, OVERHEAD_ALERT_BONUS_PURE_DAMAGE, keys.target, bonus, nil)
+    return bonus
 end
 
-function modifier_item_vanity_trident:OnAttackRecordDestroy(keys)
-    if not IsServer() then return end
-    for i,record in ipairs(self.procs) do
-        if keys.record == record then
-            table.remove(self.procs, i)
-        end
-    end
-end
-
-function modifier_item_vanity_trident:GetModifierBaseAttackTimePercentage()
-    if self:GetStackCount() >= self.proc_count then return -self.bat else return 0 end
-end 
-
---[[
 --====================================================================================================================
 
+--[[
 modifier_item_vanity_trident_passive = class({})
 function modifier_item_vanity_trident_passive:IsHidden() return true end
 function modifier_item_vanity_trident_passive:IsPermanent() return true end

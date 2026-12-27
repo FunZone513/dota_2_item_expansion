@@ -64,6 +64,7 @@ function Precache( context )
 
 	PrecacheResource("particle", "particles/units/heroes/hero_dark_willow/dark_willow_shadow_attack_explosion.vpcf", context)
 	PrecacheResource("particle", "particles/plight_bringer_mark.vpcf", context)
+	PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_pugna.vsndevts", context)
 
 	PrecacheResource("model", "models/particle/legion_duel_banner.vmdl", context)
 	PrecacheResource("particle", "particles/warding_banner_ring.vpcf", context)
@@ -86,6 +87,7 @@ function Precache( context )
 	PrecacheResource("particle", "particles/magic_banana_fling.vpcf", context)
 	PrecacheResource("particle", "particles/magic_banana_ring.vpcf", context)
 	PrecacheResource("particle", "particles/magic_banana_regen.vpcf", context)
+	PrecacheResource("model", "models/props_gameplay/banana_prop_closed.vmdl", context)
 
 	-- Fae Cage / Chimera Pact
 	PrecacheResource("particle", "particles/fae_cage_pet_ground.vpcf", context)

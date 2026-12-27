@@ -59,6 +59,64 @@ function modifier_item_plight_bringer_debuff:IsHidden() return false end
 function modifier_item_plight_bringer_debuff:IsPurgable() return true end
 function modifier_item_plight_bringer_debuff:IsDebuff() return true end
 function modifier_item_plight_bringer_debuff:GetTexture() return "item_plight_bringer" end
-function modifier_item_plight_bringer_debuff:OnCreated() self.cost = self:GetAbility():GetSpecialValueFor("manacost") end
-function modifier_item_plight_bringer_debuff:DeclareFunctions() return {MODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING} end
+
+function modifier_item_plight_bringer_debuff:OnCreated() 
+    self.cost = self:GetAbility():GetSpecialValueFor("manacost") 
+    if not IsServer() then return end
+    self.radius = self:GetAbility():GetSpecialValueFor("radius")
+    self.mana_damage = self:GetAbility():GetSpecialValueFor("mana_damage")
+    self.burst_duration = self:GetAbility():GetSpecialValueFor("burst_duration")
+end
+
+function modifier_item_plight_bringer_debuff:DeclareFunctions() 
+    return {MODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING, MODIFIER_EVENT_ON_ABILITY_FULLY_CAST} 
+end
+
 function modifier_item_plight_bringer_debuff:GetModifierPercentageManacostStacking() return -self.cost end
+
+function modifier_item_plight_bringer_debuff:OnAbilityFullyCast(keys)
+    if not IsServer() then return end
+    if keys.unit ~= self:GetParent() then return end
+    if keys.ability:IsItem() then return end
+
+    local damage = keys.cost * self.mana_damage 
+    if damage < 1 then return end
+
+    self:GetParent():EmitSound("Hero_Pugna.NetherWard.Attack.Wight")
+
+    local nearby = FindUnitsInRadius(
+        self:GetCaster():GetTeamNumber(), 
+        self:GetParent():GetAbsOrigin(), 
+        nil, 
+        self.radius,
+        DOTA_UNIT_TARGET_TEAM_ENEMY, 
+        DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, 
+        DOTA_UNIT_TARGET_FLAG_MANA_ONLY, 
+        FIND_CLOSEST, 
+        false
+    )
+    for _,enemy in ipairs(nearby) do
+        ApplyDamage({
+            victim = enemy,
+            attacker = self:GetCaster(),
+            damage = damage,
+            damage_type = DAMAGE_TYPE_MAGICAL,
+            ability = self:GetAbility(),
+        })
+
+        -- update existing duration, not overwrite it
+        local mod = enemy:FindModifierByName("modifier_item_plight_bringer_debuff")
+        if not mod then
+            enemy:AddNewModifier(
+                self:GetCaster(), 
+                self:GetAbility(), 
+                "modifier_item_plight_bringer_debuff", 
+                {duration = self.burst_duration}
+            )
+        else
+            if mod:GetRemainingTime() < self.burst_duration then
+                mod:SetDuration(self.burst_duration, true)
+            end
+        end
+    end
+end

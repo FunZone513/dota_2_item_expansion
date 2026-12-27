@@ -126,6 +126,7 @@ function modifier_item_thunderfist_onhit:IsPermanent() return true end
 function modifier_item_thunderfist_onhit:OnCreated()
     if not IsServer() then return end
     self.bash_cooldown = self:GetAbility():GetSpecialValueFor("bash_cooldown")
+    print(self.bash_cooldown)
     self.on_cooldown = false
 end
 
@@ -140,30 +141,39 @@ function modifier_item_thunderfist_onhit:OnAttackFail(keys) self:CheckOnhit(keys
 
 function modifier_item_thunderfist_onhit:CheckOnhit(keys)
     if not IsServer() then return end
-    if keys.attacker == self:GetParent() then
-        if self.on_cooldown then return end
-        if keys.target:IsBuilding() then return end
-        if keys.target:GetTeam() == self:GetParent():GetTeam() then return end
-        if keys.fail_type ~= DOTA_ATTACK_RECORD_FAIL_NO then
-            -- allow these types of attack failures to proceed
-            if not (
-                keys.fail_type == DOTA_ATTACK_RECORD_FAIL_TARGET_EVADED or 
-                keys.fail_type == DOTA_ATTACK_RECORD_FAIL_SOURCE_MISS
-            ) then return end
-        end
-
-        local chance = self:GetAbility():GetSpecialValueFor("chance")
-        if self:GetParent():IsOnlyRangedAttacker() then 
-            chance = self:GetAbility():GetSpecialValueFor("ranged_chance") 
-        end
-
-        if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_ITEM_MJOLLNIR, self:GetCaster()) then 
-            self:GetAbility():SetupChainEffect(keys.target)
-
-            self:StartIntervalThink(self.bash_cooldown)
-            self.on_cooldown = true
-        end
+    if keys.attacker ~= self:GetParent() then return end
+    if keys.attacker:IsIllusion() then return end
+    if self.on_cooldown then return end
+    if keys.target:IsBuilding() then return end
+    if keys.target:GetTeam() == self:GetParent():GetTeam() then return end
+    if keys.fail_type ~= DOTA_ATTACK_RECORD_FAIL_NO then
+        -- allow these types of attack failures to proceed
+        if not (
+            keys.fail_type == DOTA_ATTACK_RECORD_FAIL_TARGET_EVADED or 
+            keys.fail_type == DOTA_ATTACK_RECORD_FAIL_SOURCE_MISS
+        ) then return end
     end
+    
+    -- not allowed to stack these items, fuck off desuwa
+    if keys.attacker:HasModifier("modifier_item_maelstrom") or 
+       keys.attacker:HasModifier("modifier_item_mjollnir") or
+       keys.attacker:HasModifier("modifier_item_cranium_basher") or 
+       keys.attacker:HasModifier("modifier_item_abyssal_blade") then
+        return
+    end
+
+    local chance = self:GetAbility():GetSpecialValueFor("chance")
+    if self:GetParent():IsOnlyRangedAttacker() then 
+        chance = self:GetAbility():GetSpecialValueFor("ranged_chance") 
+    end
+
+    if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_ITEM_MJOLLNIR, self:GetCaster()) then 
+        self:GetAbility():SetupChainEffect(keys.target)
+
+        self:StartIntervalThink(self.bash_cooldown)
+        self.on_cooldown = true
+    end
+    
 end
 
 --====================================================================================================================
