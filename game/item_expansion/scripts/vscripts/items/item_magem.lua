@@ -140,6 +140,20 @@ function modifier_item_magem_onhit:OnAbilityFullyCast(keys)
     if self:GetParent():HasModifier("modifier_item_magem_onhit_cooldown") then return end
     if self:GetAbility():GetItemState() == 0 then return end
 
+    -- filter out some edge case abilities
+    local filter = {
+        ability_capture = true,
+        abyssal_underlord_portal_warp = true,
+        twin_gate_portal_warp = true,
+        ability_lamp_use = true,
+        ability_pluck_famango = true,
+        invoker_quas = true,
+        invoker_wex = true,
+        invoker_exort = true,
+        shadow_demon_shadow_poison_release = true,
+    }
+    if filter[keys.ability:GetAbilityName()] then return end
+
     -- cooldown modifier
     self:GetParent():AddNewModifier(
         self:GetParent(), 

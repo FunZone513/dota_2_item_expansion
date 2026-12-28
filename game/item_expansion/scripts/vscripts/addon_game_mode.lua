@@ -333,7 +333,7 @@ function ItemExpansion:DamageFilter(event)
 		if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_CUSTOM_GAME_2, attacker) then
 			--print("increased", event.damage, event.damage * amp)
 			event.damage = event.damage*amp
-			EmitSoundOn( "Hero_Juggernaut.BladeDance", target )
+			--EmitSoundOn( "Hero_Juggernaut.BladeDance", target )
 			SendOverheadEventMessage(nil, OVERHEAD_ALERT_DEADLY_BLOW, target, event.damage, nil)
 		end
 	end

@@ -33,7 +33,7 @@ function modifier_item_vis_gullion:GetModifierAttackSpeedBonus_Constant() return
 function modifier_item_vis_gullion:GetModifierManaBonus() return self.mana end
 
 function modifier_item_vis_gullion:GetModifierPreAttack_CriticalStrike(keys)
-    --if keys.target:IsBuilding() then return end
+    if keys.target:IsBuilding() then return end
 
     local chance = self:GetAbility():GetSpecialValueFor("chance")
     if RollPseudoRandomPercentage(chance, DOTA_PSEUDO_RANDOM_ITEM_LESSERCRIT, self:GetParent()) then

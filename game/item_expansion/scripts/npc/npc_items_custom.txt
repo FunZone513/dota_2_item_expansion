@@ -359,11 +359,11 @@
 		{
 			"int"					"40"
 			"magem_damage" {
-				"value"				"100"
+				"value"				"200"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"magem_bonus_damage"	{
-				"value" 			"2.0"
+				"value" 			"0.5"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"magem_cooldown"		"4"
