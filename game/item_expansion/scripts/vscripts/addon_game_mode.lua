@@ -224,6 +224,7 @@ function ItemExpansion:InitGameMode()
 	local gamemode = GameRules:GetGameModeEntity()
 	gamemode:SetUseDefaultDOTARuneSpawnLogic(true)
 	gamemode:SetFreeCourierModeEnabled(true)
+	gamemode:SetTowerBackdoorProtectionEnabled(true)
 	
 	gamemode:SetThink( "OnThink", self, "GlobalThink", 2 )
 

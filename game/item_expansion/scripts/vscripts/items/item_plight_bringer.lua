@@ -83,6 +83,14 @@ function modifier_item_plight_bringer_debuff:OnAbilityFullyCast(keys)
 
     self:GetParent():EmitSound("Hero_Pugna.NetherWard.Attack.Wight")
 
+    local burst = ParticleManager:CreateParticle(
+        "particles/plight_bringer_mark.vpcf", 
+        PATTACH_ABSORIGIN, 
+        self:GetParent()
+    )
+    ParticleManager:SetParticleControl(burst, 1, Vector(self.radius, 1, 1))
+    ParticleManager:ReleaseParticleIndex(burst)
+
     local nearby = FindUnitsInRadius(
         self:GetCaster():GetTeamNumber(), 
         self:GetParent():GetAbsOrigin(), 
